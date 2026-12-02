@@ -15,6 +15,7 @@ Players do **not** need Godot, Visual Studio, the .NET SDK or a separate .NET in
 The game targets Windows 10/11 on Intel or AMD 64-bit PCs.
 
 - [Final project report (PDF)](docs/FinalProjectReport.pdf)
+- [Final presentation (PDF)](docs/presentation/HiddenWatts-Final.pdf)
 - [Final presentation (PowerPoint)](docs/presentation/HiddenWatts-Final.pptx)
 - [Game proposal](docs/GameProposal.md)
 - [Scenario data](src/data/scenarios.json)
