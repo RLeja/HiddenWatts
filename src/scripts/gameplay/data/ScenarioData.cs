@@ -18,6 +18,8 @@ public sealed class ScenarioData
 
     public double ScoreMultiplier { get; init; } = 1;
 
+    public double TimingZoneWidth { get; init; } = 0.26;
+
     public string LevelName { get; init; } = "Family house";
 
     public string LevelScene { get; init; } = "res://scenes/levels/house.tscn";

@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://dgrv628pgj5xn"
-path="res://.godot/imported/Regular.ttf-2763af2d376d1998d9902ed588e943be.fontdata"
+uid="uid://6j03pteeyrao"
+path="res://.godot/imported/Inter.ttf-40af1983a0005036d94a066e77a89fa0.fontdata"
 
 [deps]
 
-source_file="res://assets/fonts/AtkinsonHyperlegible/Regular.ttf"
-dest_files=["res://.godot/imported/Regular.ttf-2763af2d376d1998d9902ed588e943be.fontdata"]
+source_file="res://assets/fonts/Inter/Inter.ttf"
+dest_files=["res://.godot/imported/Inter.ttf-40af1983a0005036d94a066e77a89fa0.fontdata"]
 
 [params]
 
@@ -25,7 +25,7 @@ modulate_color_glyphs=false
 hinting=3
 subpixel_positioning=4
 keep_rounding_remainders=true
-oversampling=0.0
+oversampling=3.0
 Fallbacks=null
 fallbacks=[]
 Compress=null

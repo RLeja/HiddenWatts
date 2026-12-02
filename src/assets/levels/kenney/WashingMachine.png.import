@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ce8ieenyjpgp5"
-path="res://.godot/imported/prototype.png-ff216cf10f84277ab68e94a846e991a3.ctex"
+uid="uid://d86xms68uq2g"
+path="res://.godot/imported/WashingMachine.png-b10f479953bf3f09739071d4d8fefd40.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/levels/prototype.png"
-dest_files=["res://.godot/imported/prototype.png-ff216cf10f84277ab68e94a846e991a3.ctex"]
+source_file="res://assets/levels/kenney/WashingMachine.png"
+dest_files=["res://.godot/imported/WashingMachine.png-b10f479953bf3f09739071d4d8fefd40.ctex"]
 
 [params]
 

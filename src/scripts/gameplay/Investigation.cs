@@ -45,6 +45,9 @@ public partial class Investigation : Node
 		player = level.GetNode<Player>("Player");
 		hud = GetNode<GameHud>("Interface/GameHud");
 		devices = ElectronicDevice.ResolveAll(level, currentCase.Appliances);
+		hud.DevicePreview = index => devices[index].RegionEnabled
+			? new AtlasTexture { Atlas = devices[index].Texture, Region = devices[index].RegionRect }
+			: devices[index].Texture;
 	}
 
 	private Node2D LoadHousehold()
@@ -218,7 +221,6 @@ public partial class Investigation : Node
 		}
 
 		int nearestIndex = FindNearestDevice();
-
 		if (nearestIndex == nearbyDeviceIndex)
 		{
 			return;
@@ -238,7 +240,8 @@ public partial class Investigation : Node
 		}
 
 		ApplianceData appliance = currentCase.Appliances[nearestIndex];
-		hud.SetNearby(appliance.Name, currentCase.Inspected.Contains(appliance.Id));
+		hud.SetNearby(appliance.Name, currentCase.Inspected.Contains(appliance.Id),
+			currentCase.Inspected.Contains(appliance.Id) && !currentCase.Resolved.Contains(appliance.Id) && !currentCase.Cleared.Contains(appliance.Id));
 	}
 
 	public override void _Input(InputEvent inputEvent)
@@ -361,6 +364,7 @@ public partial class Investigation : Node
 		}
 
 		selectedDeviceIndex = index;
+		SoundEffects.Play(this, "Open");
 		player.SetMovementEnabled(false);
 		hud.ShowDevice(currentCase, index);
 	}
@@ -388,6 +392,8 @@ public partial class Investigation : Node
 			return;
 		}
 
+		indicators[selectedDeviceIndex].Inspected = true;
+		SoundEffects.Play(this, "Sample");
 		hud.RefreshStatus(currentCase);
 		hud.ShowDevice(currentCase, selectedDeviceIndex);
 	}
@@ -407,6 +413,7 @@ public partial class Investigation : Node
 			return;
 		}
 
+		SoundEffects.Play(this, outcome.Correct ? "Success" : "Error");
 		indicators[selectedDeviceIndex].Resolved = currentCase.Resolved.Contains(appliance.Id);
 		indicators[selectedDeviceIndex].Checked = currentCase.Cleared.Contains(appliance.Id);
 		hud.RefreshStatus(currentCase);
@@ -427,6 +434,7 @@ public partial class Investigation : Node
 			return;
 		}
 
+		SoundEffects.Play(this, "Close");
 		hud.HideModal();
 		hud.SetNearby(null, false);
 		selectedDeviceIndex = -1;
@@ -477,6 +485,7 @@ public partial class Investigation : Node
 
 	private void FinishCase()
 	{
+		SoundEffects.Play(this, currentCase.Solved ? "Success" : "Close");
 		CaseResult result = currentCase.Submit();
 		ProgressStore.Save(currentCase.Scenario.Id, result, currentCase.Solved);
 		player.SetMovementEnabled(false);

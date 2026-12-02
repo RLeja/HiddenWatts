@@ -1,26 +1,34 @@
-using System.Linq;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using Godot;
-using HiddenWatts.Scripts.Gameplay.Data;
 using HiddenWatts.Scripts.Gameplay;
+using HiddenWatts.Scripts.Gameplay.Data;
 
 namespace HiddenWatts.Scripts.Ui;
 
 public partial class GameHud : Control
 {
     private Label status;
-    private Label promptText;
+    private Label objective;
+    private PanelContainer counter;
     private PanelContainer prompt;
+    private Label promptText;
     private PanelContainer toast;
     private Label toastText;
     private float toastTime;
     private Control modal;
+    private PanelContainer paper;
     private Label title;
+    private Label context;
     private Button closeButton;
-    private VBoxContainer body;
     private ScrollContainer scroll;
+    private VBoxContainer body;
+    private HBoxContainer navigation;
     private HBoxContainer footer;
     private Button notesButton;
+    private Tween transition;
+    private bool nightUsage = true;
 
     public event Action InspectRequested;
     public event Action<int> ActionRequested;
@@ -33,125 +41,115 @@ public partial class GameHud : Control
     public event Action NewCaseRequested;
     public event Action NextLevelRequested;
 
+    public Func<int, Texture2D> DevicePreview { get; set; }
     public CasePanel OpenPanel { get; private set; } = CasePanel.None;
-
     public bool ModalOpen => OpenPanel != CasePanel.None;
 
     public override void _Ready()
     {
         Theme = UiKit.CreateTheme();
         MouseFilter = MouseFilterEnum.Ignore;
-        BuildCounter();
-        BuildNotesButton();
-        BuildPrompt();
-        BuildToast();
+        BuildHud();
         BuildModal();
     }
 
-    private void BuildCounter()
+    private void BuildHud()
     {
-        var counter = new PanelContainer
-        {
-            Name = "InspectionCounter",
-            Position = new Vector2(16, 16)
-        };
-        counter.AddThemeStyleboxOverride("panel", UiKit.Box("efe7d3", 9));
-        status = UiKit.Text("", 13, false);
-        counter.AddChild(status);
+        var stack = new VBoxContainer();
+        stack.AddThemeConstantOverride("separation", 3);
+        status = UiKit.Text("", 16, false);
+        objective = UiKit.Caption("");
+        stack.AddChild(status);
+        stack.AddChild(objective);
+        counter = UiKit.Card(stack, "f5f6efed", 12);
+        counter.Name = "InspectionCounter";
+        counter.Position = new Vector2(20, 20);
         AddChild(counter);
-    }
-
-    private void BuildNotesButton()
-    {
-        notesButton = UiKit.Button("[N] Case notes", () => NotesRequested?.Invoke());
+        notesButton = UiKit.Button("N  Case file", () => NotesRequested?.Invoke());
         notesButton.Name = "OpenNotes";
-        notesButton.TooltipText = "Open collected evidence. Esc pauses the investigation.";
         AddChild(notesButton);
         notesButton.SetAnchorsAndOffsetsPreset(LayoutPreset.TopRight);
         notesButton.OffsetLeft = -164;
-        notesButton.OffsetRight = -16;
-        notesButton.OffsetTop = 16;
-        notesButton.OffsetBottom = 52;
-    }
-
-    private void BuildPrompt()
-    {
-        prompt = new PanelContainer
-        {
-            Name = "InteractionPrompt",
-            Visible = false,
-            MouseFilter = MouseFilterEnum.Ignore
-        };
+        notesButton.OffsetRight = -20;
+        notesButton.OffsetTop = 20;
+        notesButton.OffsetBottom = 64;
+        promptText = UiKit.Text("", 16, false);
+        promptText.HorizontalAlignment = HorizontalAlignment.Center;
+        prompt = UiKit.Card(promptText, "f5f6eff5", 12);
+        prompt.Name = "InteractionPrompt";
+        prompt.Visible = false;
+        prompt.MouseFilter = MouseFilterEnum.Ignore;
         AddChild(prompt);
         prompt.SetAnchorsAndOffsetsPreset(LayoutPreset.CenterBottom);
-        prompt.OffsetLeft = -220;
-        prompt.OffsetRight = 220;
-        prompt.OffsetTop = -64;
-        prompt.OffsetBottom = -20;
-        prompt.AddThemeStyleboxOverride("panel", UiKit.Box("efe7d3", 10));
-        promptText = UiKit.Text("", 15, false);
-        promptText.HorizontalAlignment = HorizontalAlignment.Center;
-        prompt.AddChild(promptText);
-    }
-
-    private void BuildToast()
-    {
-        toast = new PanelContainer
-        {
-            Visible = false,
-            MouseFilter = MouseFilterEnum.Ignore
-        };
+        prompt.OffsetLeft = -330;
+        prompt.OffsetRight = 330;
+        prompt.OffsetTop = -70;
+        prompt.OffsetBottom = -22;
+        toastText = UiKit.Text("", 15);
+        toast = UiKit.Card(toastText, "e0eede", 16);
+        toast.Visible = false;
+        toast.MouseFilter = MouseFilterEnum.Ignore;
         AddChild(toast);
         toast.SetAnchorsAndOffsetsPreset(LayoutPreset.CenterTop);
-        toast.OffsetLeft = -190;
-        toast.OffsetRight = 190;
-        toast.OffsetTop = 16;
-        toast.OffsetBottom = 56;
-        toastText = UiKit.Text("", 12);
-        toast.AddChild(toastText);
+        toast.OffsetLeft = -210;
+        toast.OffsetRight = 210;
+        toast.OffsetTop = 20;
+        toast.OffsetBottom = 74;
     }
 
     private void BuildModal()
     {
-        modal = UiKit.Fill(new Control
-        {
-            Name = "Modal",
-            Visible = false,
-            MouseFilter = MouseFilterEnum.Stop
-        });
+        modal = UiKit.Fill(new Control { Name = "Modal", Visible = false, MouseFilter = MouseFilterEnum.Stop });
         AddChild(modal);
-        modal.AddChild(UiKit.Fill(new ColorRect
-        {
-            Color = new Color(0.07f, 0.06f, 0.04f, 0.72f)
-        }));
-        var paper = new PanelContainer { Name = "CasePaper" };
+        modal.AddChild(UiKit.Fill(new ColorRect { Color = new Color("14271edb") }));
+        paper = new PanelContainer { Name = "CasePaper" };
+        paper.AddThemeStyleboxOverride("panel", UiKit.Box("f5f6ef", 28));
         modal.AddChild(paper);
         paper.SetAnchorsAndOffsetsPreset(LayoutPreset.Center);
-        paper.OffsetLeft = -350;
-        paper.OffsetRight = 350;
-        paper.OffsetTop = -282;
-        paper.OffsetBottom = 282;
-        var stack = new VBoxContainer();
+        ResizeModal();
+        Resized += ResizeModal;
+        var layout = new VBoxContainer();
+        layout.AddThemeConstantOverride("separation", 18);
+        paper.AddChild(layout);
         var header = new HBoxContainer();
-        paper.AddChild(stack);
-        stack.AddChild(header);
-        title = UiKit.Text("", 25);
-        title.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-        header.AddChild(title);
-        closeButton = UiKit.Button("Close [Esc]", () => CloseRequested?.Invoke());
+        var heading = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
+        heading.AddThemeConstantOverride("separation", 4);
+        context = UiKit.Caption("HIDDEN WATTS / INVESTIGATION");
+        title = UiKit.Text("", 28);
+        heading.AddChild(context);
+        heading.AddChild(title);
+        header.AddChild(heading);
+        closeButton = UiKit.Button("Return", () => CloseRequested?.Invoke());
         closeButton.Name = "ClosePanel";
+        closeButton.SizeFlagsVertical = SizeFlags.ShrinkCenter;
         header.AddChild(closeButton);
-        stack.AddChild(new HSeparator());
+        layout.AddChild(header);
+        navigation = new HBoxContainer();
+        navigation.Name = "PageNavigation";
+        layout.AddChild(navigation);
         scroll = new ScrollContainer
         {
             HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled,
             SizeFlagsVertical = SizeFlags.ExpandFill
         };
-        stack.AddChild(scroll);
+        layout.AddChild(scroll);
         body = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
+        body.AddThemeConstantOverride("separation", 18);
         scroll.AddChild(body);
         footer = new HBoxContainer();
-        stack.AddChild(footer);
+        footer.Name = "PageActions";
+        layout.AddChild(footer);
+    }
+
+    private void ResizeModal()
+    {
+        Vector2 available = GetViewportRect().Size;
+        float width = Mathf.Min(900, available.X - 48);
+        float height = Mathf.Min(604, available.Y - 36);
+        paper.OffsetLeft = -width / 2;
+        paper.OffsetRight = width / 2;
+        paper.OffsetTop = -height / 2;
+        paper.OffsetBottom = height / 2;
     }
 
     public override void _Process(double delta)
@@ -162,28 +160,20 @@ public partial class GameHud : Control
         }
 
         toastTime -= (float)delta;
-
-        if (toastTime <= 0)
-        {
-            toast.Visible = false;
-        }
+        toast.Visible = toastTime > 0;
     }
 
     public void RefreshStatus(HouseholdCase session)
     {
-        ScenarioData scenario = session.Scenario;
-        status.Text = $"Inspections {session.InspectionsRemaining}/{scenario.InspectionBudget}   /   Problems {session.Resolved.Count}/{scenario.RequiredFindings}";
+        status.Text = $"{session.Resolved.Count} / {session.Scenario.RequiredFindings} problems solved";
+        objective.Text = $"{session.InspectionsRemaining} inspections left";
     }
 
-    public void SetNearby(string applianceName, bool inspected)
+    public void SetNearby(string applianceName, bool inspected, bool unfinished = false)
     {
         prompt.Visible = applianceName != null && !ModalOpen;
+        promptText.Text = applianceName == null ? "" : $"E  {(unfinished ? "Continue" : inspected ? "Review" : "Examine")} {applianceName}";
 
-        if (applianceName != null)
-        {
-            string action = inspected ? "Review" : "Examine";
-            promptText.Text = $"[E] {action} {applianceName}";
-        }
     }
 
     public void Message(string text)
@@ -193,20 +183,28 @@ public partial class GameHud : Control
         toastTime = 5;
     }
 
-    private void Open(CasePanel panel, string heading)
+    private void Open(CasePanel panel, string heading, string section)
     {
+        bool entering = !ModalOpen;
         ClearChildren(body);
         ClearChildren(footer);
+        ClearChildren(navigation);
         OpenPanel = panel;
         modal.Visible = true;
-        prompt.Visible = false;
+        counter.Visible = notesButton.Visible = false;
+        prompt.Visible = toast.Visible = false;
         title.Text = heading;
+        context.Text = "HIDDEN WATTS / " + section.ToUpperInvariant();
         closeButton.Visible = panel != CasePanel.Results;
+        navigation.Visible = false;
         scroll.ScrollVertical = 0;
 
-        if (closeButton.Visible)
+        if (entering)
         {
-            closeButton.GrabFocus();
+            transition?.Kill();
+            modal.Modulate = new Color(1, 1, 1, 0);
+            transition = CreateTween();
+            transition.TweenProperty(modal, "modulate:a", 1, 0.16).SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
         }
     }
 
@@ -223,282 +221,726 @@ public partial class GameHud : Control
     {
         OpenPanel = CasePanel.None;
         modal.Visible = false;
+        counter.Visible = notesButton.Visible = true;
+    }
+
+    private void Nav(string text, string name, bool selected, Action pressed, bool enabled = true)
+    {
+        navigation.Visible = true;
+        Button button = selected ? UiKit.Primary(text, pressed) : UiKit.Button(text, pressed);
+        button.Name = name;
+        button.Disabled = !enabled;
+        navigation.AddChild(button);
+    }
+
+    private Button PrimaryAction(string text, Action action, string name = "")
+    {
+        var spacer = new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill };
+        foreach (Control child in footer.GetChildren())
+        {
+            if (child is Label)
+            {
+                child.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+            }
+        }
+        footer.AddChild(spacer);
+        Button button = UiKit.Primary(text, action);
+        if (!string.IsNullOrEmpty(name))
+        {
+            button.Name = name;
+        }
+        button.CustomMinimumSize = new Vector2(210, 46);
+        footer.AddChild(button);
+        return button;
+    }
+
+    private static void Notice(VBoxContainer parent, string heading, string text, string color = "e8eee4")
+    {
+        var content = new VBoxContainer();
+        content.AddThemeConstantOverride("separation", 6);
+        content.AddChild(UiKit.Text(heading, 18));
+        content.AddChild(UiKit.Text(text, 16));
+        parent.AddChild(UiKit.Card(content, color));
     }
 
     public void ShowBriefing(HouseholdCase session)
     {
         ScenarioData scenario = session.Scenario;
-        Open(CasePanel.Briefing, scenario.LevelName + " / " + scenario.Difficulty);
-        var situation = UiKit.Text(scenario.CaseLabel, 23);
+        Open(CasePanel.Briefing, scenario.LevelName, "Your assignment / " + scenario.Difficulty);
+        var assignment = new HBoxContainer { Name = "BriefingAssignment" };
+        assignment.AddThemeConstantOverride("separation", 24);
+        var caseBrief = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
+        caseBrief.AddThemeConstantOverride("separation", 8);
+        var situation = UiKit.Text(scenario.Title, 23);
         situation.Name = "SituationTitle";
-        body.AddChild(situation);
-        body.AddChild(UiKit.Text(scenario.Summary, 18));
-        body.AddChild(UiKit.Text(scenario.Brief, 17));
-        body.AddChild(new HSeparator());
-        body.AddChild(UiKit.Text($"Find {scenario.RequiredFindings} major problems with {scenario.InspectionBudget} inspections.", 18));
-        body.AddChild(UiKit.Text("First impressions are free. Compare devices before spending an inspection.\nWASD / arrows to move. E to examine. N to review the case.", 15));
-        var progress = UiKit.Text(ProgressStore.CompletionSummary, 14);
-        progress.Name = "CampaignProgress";
-        body.AddChild(progress);
-        var enter = UiKit.Button("Enter household", () => CloseRequested?.Invoke());
-        enter.Name = "EnterHousehold";
-        enter.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-        footer.AddChild(enter);
-        enter.GrabFocus();
+        caseBrief.AddChild(situation);
+        caseBrief.AddChild(UiKit.Text(scenario.Summary, 17));
+        assignment.AddChild(caseBrief);
+        var goal = new VBoxContainer { CustomMinimumSize = new Vector2(155, 0) };
+        goal.AddThemeConstantOverride("separation", 6);
+        goal.AddChild(UiKit.Caption("YOUR GOAL"));
+        goal.AddChild(UiKit.Text($"{scenario.RequiredFindings} problems\n{scenario.InspectionBudget} inspections", 18, false));
+        assignment.AddChild(goal);
+        body.AddChild(UiKit.Card(assignment, "ffffff", 16));
+        body.AddChild(UiKit.Caption("HOW TO INVESTIGATE"));
+        var steps = new HBoxContainer { Name = "BriefingFlow" };
+        steps.AddThemeConstantOverride("separation", 10);
+        string[] labels = { "Observe", "Inspect", "Resolve" };
+        string[] descriptions =
+        {
+            "Approach a device and read its free first impression.",
+            "Compare its usage with the household routine.",
+            "Choose a fix supported by the evidence."
+        };
+
+        for (int i = 0; i < labels.Length; i++)
+        {
+            if (i > 0)
+            {
+                var arrow = UiKit.Text("→", 26, false);
+                arrow.VerticalAlignment = VerticalAlignment.Center;
+                arrow.CustomMinimumSize = new Vector2(28, 0);
+                arrow.HorizontalAlignment = HorizontalAlignment.Center;
+                steps.AddChild(arrow);
+            }
+            var column = new VBoxContainer();
+            column.AddThemeConstantOverride("separation", 8);
+            column.AddChild(UiKit.Text(labels[i], 20));
+            column.AddChild(UiKit.Text(descriptions[i], 16));
+            steps.AddChild(UiKit.Card(column, "e8eee4", 16));
+        }
+        body.AddChild(steps);
+        body.AddChild(UiKit.Caption("Need a lead? Open N: Case file → Room usage."));
+        var controls = new HBoxContainer { Name = "BriefingControls", SizeFlagsHorizontal = SizeFlags.ExpandFill };
+        controls.AddThemeConstantOverride("separation", 26);
+
+        foreach (var control in new[] { ("WASD / arrows", "Move"), ("E", "Examine"), ("N", "Case file") })
+        {
+            var shortcut = new VBoxContainer();
+            shortcut.AddThemeConstantOverride("separation", 2);
+            var key = UiKit.Caption(control.Item1);
+            key.AutowrapMode = TextServer.AutowrapMode.Off;
+            shortcut.AddChild(key);
+            shortcut.AddChild(UiKit.Text(control.Item2, 15, false));
+            controls.AddChild(shortcut);
+        }
+        footer.AddChild(controls);
+        var start = UiKit.Primary("Start investigating", () => CloseRequested?.Invoke());
+        start.Name = "EnterHousehold";
+        start.CustomMinimumSize = new Vector2(210, 46);
+        start.SizeFlagsVertical = SizeFlags.ShrinkCenter;
+        footer.AddChild(start);
+        start.GrabFocus();
     }
 
     public void ShowDevice(HouseholdCase session, int selected, string feedback = "")
     {
+        ShowDevicePage(session, selected, !string.IsNullOrEmpty(feedback), feedback);
+    }
+
+    private void ShowDevicePage(HouseholdCase session, int selected, bool choosing, string feedback = "", bool observing = false)
+    {
         ApplianceData appliance = session.Appliances[selected];
-        Open(CasePanel.Device, appliance.Name);
-        body.AddChild(UiKit.Text(appliance.Room + " / appliance examination", 12));
-
-        if (!string.IsNullOrEmpty(feedback))
+        bool inspected = session.Inspected.Contains(appliance.Id);
+        bool evidenceAvailable = session.EvidenceAvailable(appliance.Id);
+        bool done = session.Resolved.Contains(appliance.Id) || session.Cleared.Contains(appliance.Id);
+        Open(CasePanel.Device, appliance.Name, appliance.Room + " / Device investigation");
+        Nav(inspected ? "Observed" : "Observe", "ObserveStep", !inspected || observing, () => ShowObservation(session, selected));
+        Nav(evidenceAvailable ? "Evidence" : "Collect readings", "EvidenceStep", inspected && !choosing && !done && !observing, () => ShowDevicePage(session, selected, false), inspected);
+        Nav(done ? "Complete" : "Choose a fix", "DecisionStep", (choosing || done) && !observing, () => ShowDevicePage(session, selected, true), inspected);
+        if (inspected && !evidenceAvailable && !choosing && !observing)
         {
-            var note = UiKit.Text(feedback, 14);
-            note.Modulate = new Color("725621");
-            body.AddChild(note);
-        }
-
-        if (!session.Inspected.Contains(appliance.Id))
-        {
-            ShowUninspectedDevice(session, appliance);
+            var collection = new EvidenceCollection
+            {
+                Name = "EvidenceCollection",
+                TimingZoneWidth = session.Scenario.TimingZoneWidth,
+                DeviceTexture = DevicePreview?.Invoke(selected)
+            };
+            collection.Collected += () =>
+            {
+                if (session.CollectEvidence(appliance.Id))
+                {
+                    SoundEffects.Play(this, "Sample");
+                    ShowDevicePage(session, selected, false);
+                }
+            };
+            body.AddChild(collection);
+            footer.AddChild(UiKit.Text("Inspection started / Resuming costs nothing.", 14, false));
+            PrimaryAction("Choose a fix", () => ShowDevicePage(session, selected, true), "ChooseFix");
             return;
         }
 
-        ShowInspectedDevice(session, appliance, feedback);
-    }
+        var columns = new HBoxContainer();
+        columns.AddThemeConstantOverride("separation", 24);
+        body.AddChild(columns);
+        columns.AddChild(DeviceCard(appliance, selected, inspected, done, observing || !inspected, session.Cleared.Contains(appliance.Id)));
+        var details = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
+        columns.AddChild(details);
 
-    private void ShowUninspectedDevice(HouseholdCase session, ApplianceData appliance)
-    {
-        body.AddChild(UiKit.Text(appliance.Observation, 17));
-        body.AddChild(UiKit.Text("First impression", 18));
-        var hint = UiKit.Text(appliance.PreInspectionHint);
-        hint.Name = "PreInspectionHint";
-        body.AddChild(hint);
-        body.AddChild(UiKit.Text("These observations are free. They can help you choose what to investigate, but do not confirm how much electricity is being wasted.", 12));
-        body.AddChild(new HSeparator());
-        body.AddChild(UiKit.Text("A detailed inspection reveals power draw, operating hours and recent usage history. Decide whether this device is worth one of your remaining inspections."));
-        var inspect = UiKit.Button($"[E] Inspect device / {session.InspectionsRemaining} inspections left", () => InspectRequested?.Invoke());
-        inspect.Name = "InspectButton";
-        inspect.Disabled = session.InspectionsRemaining == 0;
-        body.AddChild(inspect);
-
-        if (inspect.Disabled)
+        if (!string.IsNullOrEmpty(feedback) && !done && !choosing)
         {
-            body.AddChild(UiKit.Text("No inspections remain. Use your saved readings to resolve the problems you have already investigated."));
+            Notice(details, done ? "Investigation updated" : "Review your choice", feedback, done ? "deeddd" : "f6e8d2");
         }
-        body.AddChild(UiKit.Text("Closing this examination without inspecting costs nothing.", 12));
+
+        if (done && !observing)
+        {
+            bool solved = session.Resolved.Contains(appliance.Id);
+            Notice(details, solved ? "\u2713 Waste stopped" : "\u2713 Normal use confirmed", solved
+                ? $"This fix avoids approximately {appliance.DailySavingsKwh:0.00} kWh every day. Your case file has been updated."
+                : "This device's routine is reasonable. Follow another lead.", "deeddd");
+            details.AddChild(UiKit.Text(appliance.Evidence));
+            PrimaryAction("Continue investigating", () => CloseRequested?.Invoke());
+        }
+        else if (!inspected || observing)
+        {
+            Observation(details, session, appliance, selected);
+        }
+        else if (choosing)
+        {
+            Decisions(details, session, appliance, !string.IsNullOrEmpty(feedback));
+        }
+        else
+        {
+            Evidence(details, appliance);
+            footer.AddChild(UiKit.Caption("Saved evidence / reviewing costs nothing"));
+            PrimaryAction("Choose a fix", () => ShowDevicePage(session, selected, true), "ChooseFix");
+        }
     }
 
-    private void ShowInspectedDevice(HouseholdCase session, ApplianceData appliance, string feedback)
+    private PanelContainer DeviceCard(ApplianceData appliance, int index, bool inspected, bool done, bool observing, bool cleared)
     {
-        body.AddChild(UiKit.Text(GetDeviceStatus(session, appliance), 12));
-        var tabs = new TabContainer
+        var column = new VBoxContainer();
+        column.AddThemeConstantOverride("separation", 12);
+        Texture2D texture = DevicePreview?.Invoke(index);
+
+        if (texture != null)
         {
-            Name = "DeviceTabs",
-            CustomMinimumSize = new Vector2(0, 355)
+            var image = new TextureRect
+            {
+                Texture = texture,
+                ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+                StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
+                TextureFilter = TextureFilterEnum.Nearest,
+                CustomMinimumSize = new Vector2(0, 110)
+            };
+            column.AddChild(image);
+        }
+        if (done || !inspected)
+        {
+            column.AddChild(UiKit.Caption(done ? (cleared ? "\u2713 NORMAL USE" : "\u2713 RESOLVED") : "FREE OBSERVATION"));
+        }
+        if (!observing)
+        {
+            column.AddChild(UiKit.Text(appliance.Observation, 16));
+        }
+        var panel = UiKit.Card(column, "e7ede2", 18);
+        panel.CustomMinimumSize = new Vector2(205, 0);
+        panel.SizeFlagsHorizontal = SizeFlags.Fill;
+        panel.SizeFlagsVertical = SizeFlags.ShrinkBegin;
+        return panel;
+    }
+
+    private void ShowObservation(HouseholdCase session, int selected)
+    {
+        ShowDevicePage(session, selected, false, "", true);
+    }
+
+    private void Observation(VBoxContainer parent, HouseholdCase session, ApplianceData appliance, int selected)
+    {
+        var observation = new VBoxContainer();
+        observation.AddThemeConstantOverride("separation", 6);
+        observation.AddChild(UiKit.Caption("WHAT YOU SEE"));
+        observation.AddChild(UiKit.Text(appliance.Observation, 17));
+        parent.AddChild(UiKit.Card(observation, "ffffff", 14));
+        var conversation = new HomeownerConversation
+        {
+            Name = "HomeownerConversation",
+            Dialogue = appliance.Dialogue,
+            AlreadyHeard = session.HasHeardConversation(appliance.Id),
+            LastQuestion = session.GetLastQuestion(appliance.Id),
+            AnsweredQuestions = session.GetAnsweredQuestions(appliance.Id),
+            SizeFlagsHorizontal = SizeFlags.ExpandFill
         };
-        body.AddChild(tabs);
-        BuildReadingsTab(tabs, appliance);
-        BuildHistoryTab(tabs, appliance);
-        BuildActionsTab(tabs, session, appliance);
-
-        if (!string.IsNullOrEmpty(feedback))
+        conversation.FollowUpAnswered += index => session.RecordFollowUpAnswer(appliance.Id, index);
+        Button inspect = null;
+        conversation.Completed += () =>
         {
-            tabs.CurrentTab = 2;
+            session.HearConversation(appliance.Id);
+
+            if (inspect != null)
+            {
+                inspect.Disabled = session.InspectionsRemaining == 0;
+            }
+        };
+        parent.AddChild(conversation);
+        bool inspected = session.Inspected.Contains(appliance.Id);
+        footer.AddChild(UiKit.Caption(inspected ? "Inspection saved / review is free" : $"Free observation / {session.InspectionsRemaining} inspections left"));
+
+        if (inspected)
+        {
+            PrimaryAction(session.EvidenceAvailable(appliance.Id) ? "Review evidence" : "Collect readings", () => ShowDevicePage(session, selected, false));
+            return;
+        }
+
+        inspect = PrimaryAction("Inspect device / 1 inspection", () => InspectRequested?.Invoke(), "InspectButton");
+        inspect.Disabled = session.InspectionsRemaining == 0;
+
+        if (session.InspectionsRemaining == 0)
+        {
+            parent.AddChild(UiKit.Caption("No inspections left. Review devices you have already inspected."));
         }
     }
 
-    private static string GetDeviceStatus(HouseholdCase session, ApplianceData appliance)
+    private static void Evidence(VBoxContainer parent, ApplianceData appliance)
     {
-        if (session.Resolved.Contains(appliance.Id))
+        var overview = new VBoxContainer { Name = "EvidenceOverview" };
+        parent.AddChild(overview);
+        var details = new VBoxContainer { Name = "EvidenceDetails", Visible = false };
+        parent.AddChild(details);
+        overview.AddThemeConstantOverride("separation", 14);
+        var metrics = new HBoxContainer { Name = "EvidenceReadings" };
+        metrics.AddThemeConstantOverride("separation", 20);
+        metrics.AddChild(EvidenceReading(appliance.Usage.Watts.ToString("N0"), "W", "Active power"));
+        metrics.AddChild(new VSeparator());
+        metrics.AddChild(EvidenceReading(appliance.Usage.DailyKwh[^1].ToString("0.###"), "kWh", "Latest daily use"));
+        overview.AddChild(UiKit.Card(metrics, "ffffff", 16));
+        var finding = new HBoxContainer();
+        finding.AddThemeConstantOverride("separation", 14);
+        finding.AddChild(new ColorRect
         {
-            return "RESOLVED / readings below were captured before the fix";
-        }
-
-        if (session.Cleared.Contains(appliance.Id))
-        {
-            return "CHECKED / no major problem found";
-        }
-
-        return "Inspection saved / reviewing it is free";
-    }
-
-    private static void BuildReadingsTab(TabContainer tabs, ApplianceData appliance)
-    {
-        VBoxContainer readings = CreateTab(tabs, "Readings");
-        UsageData usage = appliance.Usage;
-        var watts = UiKit.Text($"{usage.Watts:N0} W", 32);
-        watts.Name = "PowerReading";
-        readings.AddChild(watts);
-        readings.AddChild(UiKit.Text("Power while active. Energy use also depends on running time.", 12));
-        readings.AddChild(UiKit.Text("Operating time: " + usage.OperatingTime));
-        readings.AddChild(UiKit.Text("Recent change: " + usage.RecentChange));
-        readings.AddChild(UiKit.Text("Overnight: " + usage.Overnight));
-        readings.AddChild(UiKit.Text("Standby: " + usage.Standby));
-        readings.AddChild(new HSeparator());
-        readings.AddChild(UiKit.Text(appliance.Evidence));
-    }
-
-    private static void BuildHistoryTab(TabContainer tabs, ApplianceData appliance)
-    {
-        VBoxContainer history = CreateTab(tabs, "History");
-        history.AddChild(new UsageHistoryChart
-        {
-            Name = "DailyHistory",
-            Values = appliance.Usage.DailyKwh,
-            CustomMinimumSize = new Vector2(0, 110)
+            Color = UiKit.Accent,
+            CustomMinimumSize = new Vector2(3, 0),
+            MouseFilter = MouseFilterEnum.Ignore
         });
+        var findingText = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
+        findingText.AddThemeConstantOverride("separation", 6);
+        findingText.AddChild(UiKit.Caption("FROM THE USAGE LOG"));
+        var findingBody = UiKit.Text(appliance.Evidence, 17);
+        findingBody.Name = "EvidenceFinding";
+        findingText.AddChild(findingBody);
+        finding.AddChild(findingText);
+        overview.AddChild(UiKit.Card(finding, "e7ede2", 16));
+        var links = new HBoxContainer();
+        links.AddThemeConstantOverride("separation", 12);
+        overview.AddChild(links);
 
-        foreach (string entry in appliance.Usage.History)
+        void ShowDetails(bool history)
         {
-            history.AddChild(UiKit.Text(entry));
+            overview.Visible = false;
+            details.Visible = true;
+            ClearChildren(details);
+            var header = new HBoxContainer();
+            var heading = UiKit.Text(history ? "Usage history" : "Daily routine", 21);
+            heading.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+            header.AddChild(heading);
+            var back = UiKit.Button("Summary", () =>
+            {
+                details.Visible = false;
+                overview.Visible = true;
+            });
+            back.Name = "EvidenceSummary";
+            header.AddChild(back);
+            details.AddChild(header);
+
+            if (history)
+            {
+                details.AddChild(UiKit.Card(new UsageHistoryChart
+                {
+                    Name = "DailyHistory",
+                    Values = appliance.Usage.DailyKwh,
+                    CustomMinimumSize = new Vector2(0, 110)
+                }, "ffffff", 14));
+                var notes = new VBoxContainer();
+                notes.AddThemeConstantOverride("separation", 12);
+
+                foreach (string entry in appliance.Usage.History)
+                {
+                    string[] parts = entry.Split(new[] { " / " }, 2, StringSplitOptions.None);
+                    string value = parts[^1].Trim();
+
+                    if (string.Equals(value, appliance.Evidence.Trim(), StringComparison.OrdinalIgnoreCase))
+                    {
+                        continue;
+                    }
+
+                    if (parts.Length == 2)
+                    {
+                        var note = new VBoxContainer();
+                        note.AddThemeConstantOverride("separation", 3);
+                        note.AddChild(UiKit.Caption(parts[0]));
+                        note.AddChild(UiKit.Text(value));
+                        notes.AddChild(note);
+                    }
+                    else
+                    {
+                        notes.AddChild(UiKit.Text(value));
+                    }
+                }
+                details.AddChild(notes);
+            }
+            else
+            {
+                var readings = new GridContainer { Name = "RoutineReadings", Columns = 2 };
+                readings.AddThemeConstantOverride("h_separation", 20);
+                readings.AddThemeConstantOverride("v_separation", 14);
+
+                foreach (var reading in new[]
+                {
+                    ("Operating time", appliance.Usage.OperatingTime),
+                    ("Recent change", appliance.Usage.RecentChange),
+                    ("Overnight", appliance.Usage.Overnight),
+                    ("Standby", appliance.Usage.Standby)
+                })
+                {
+                    var label = UiKit.Caption(reading.Item1);
+                    label.CustomMinimumSize = new Vector2(110, 0);
+                    readings.AddChild(label);
+                    var value = UiKit.Text(reading.Item2);
+                    value.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+                    readings.AddChild(value);
+                }
+                details.AddChild(UiKit.Card(readings, "ffffff", 18));
+            }
         }
-        history.AddChild(UiKit.Text("kWh = (watts / 1,000) x hours. A high wattage alone does not prove unnecessary use.", 12));
+
+        var routine = UiKit.Button("Daily routine  →", () => ShowDetails(false));
+        routine.Name = "OpenRoutine";
+        routine.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        links.AddChild(routine);
+        var history = UiKit.Button("Usage history  →", () => ShowDetails(true));
+        history.Name = "OpenHistory";
+        history.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        links.AddChild(history);
     }
 
-    private void BuildActionsTab(TabContainer tabs, HouseholdCase session, ApplianceData appliance)
+    private static VBoxContainer EvidenceReading(string value, string unit, string label)
     {
-        VBoxContainer actions = CreateTab(tabs, "Take action");
-        actions.AddChild(UiKit.Text("What should change?", 18));
-        actions.AddChild(UiKit.Text($"Use the readings and household routine to choose a fix. An incorrect action costs {HouseholdCase.WrongActionPenalty} points.", 13));
-        bool checkedDevice = session.Resolved.Contains(appliance.Id) || session.Cleared.Contains(appliance.Id);
+        var column = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
+        column.AddThemeConstantOverride("separation", 6);
+        column.AddChild(UiKit.Caption(label));
+        var number = new HBoxContainer();
+        number.AddThemeConstantOverride("separation", 7);
+        number.AddChild(UiKit.Text(value, 30, false));
+        var suffix = UiKit.Text(unit, 16, false);
+        suffix.SizeFlagsVertical = SizeFlags.ShrinkCenter;
+        suffix.AddThemeColorOverride("font_color", UiKit.Muted);
+        number.AddChild(suffix);
+        column.AddChild(number);
+        return column;
+    }
+
+    private void Decisions(VBoxContainer parent, HouseholdCase session, ApplianceData appliance, bool incorrect)
+    {
+        parent.AddThemeConstantOverride("separation", 10);
+        parent.AddChild(UiKit.Text("Which change addresses the evidence?", 20));
+        var instruction = UiKit.Caption(incorrect
+            ? "\u2715 Incorrect fix / −50 points. Review the evidence and choose again."
+            : "Select a fix, then apply it. An incorrect fix costs 50 points.");
+        if (incorrect)
+        {
+            instruction.AddThemeColorOverride("font_color", new Color("a43c36"));
+        }
+        parent.AddChild(instruction);
+        int selectedAction = -1;
+        var apply = PrimaryAction("Apply selected fix", () => ActionRequested?.Invoke(selectedAction), "ApplyFix");
+        apply.Disabled = true;
+        var group = new ButtonGroup();
 
         for (int index = 0; index < appliance.Actions.Count; index++)
         {
-            int actionIndex = index;
-            ActionData action = appliance.Actions[index];
+            int choice = index;
             bool tried = session.WasActionTried(appliance.Id, index);
-            var button = UiKit.Button(action.Text, () => ActionRequested?.Invoke(actionIndex));
+            var button = UiKit.Button("", () => { selectedAction = choice; apply.Disabled = false; });
             button.Name = "Action" + index;
-            button.Alignment = HorizontalAlignment.Left;
-            button.TooltipText = action.Text;
-            button.Disabled = checkedDevice || tried;
-
-            if (tried && !action.IsCorrect)
+            button.ToggleMode = true;
+            button.ButtonGroup = group;
+            button.CustomMinimumSize = new Vector2(300, tried ? 82 : 70);
+            button.Disabled = tried;
+            button.TooltipText = "";
+            var chosen = UiKit.Box("c9ddcd", 12);
+            chosen.BorderColor = UiKit.Accent;
+            chosen.BorderWidthLeft = 3;
+            button.AddThemeStyleboxOverride("pressed", chosen);
+            button.AddThemeStyleboxOverride("hover_pressed", chosen);
+            var rejected = UiKit.Box("f7e3df", 14);
+            rejected.BorderColor = new Color("bc5147");
+            rejected.BorderWidthLeft = 3;
+            button.AddThemeStyleboxOverride("disabled", rejected);
+            var row = UiKit.Fill(new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore });
+            row.OffsetLeft = 14;
+            row.OffsetRight = -14;
+            row.OffsetTop = 10;
+            row.OffsetBottom = -10;
+            var icon = UiKit.Text(tried ? "\u2715" : "\u25cb", 18, false);
+            icon.CustomMinimumSize = new Vector2(24, 0);
+            icon.VerticalAlignment = VerticalAlignment.Center;
+            icon.AddThemeColorOverride("font_color", tried ? new Color("a43c36") : UiKit.Accent);
+            row.AddChild(icon);
+            var copy = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore, SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ShrinkCenter };
+            copy.AddThemeConstantOverride("separation", 3);
+            var text = UiKit.Text(appliance.Actions[index].Text, 16);
+            text.AddThemeColorOverride("font_color", tried ? new Color("863c35") : UiKit.Ink);
+            copy.AddChild(text);
+            if (tried)
             {
-                button.Text += "  (tried)";
+                var verdict = UiKit.Caption("Incorrect / already tried");
+                verdict.AddThemeColorOverride("font_color", new Color("a43c36"));
+                copy.AddChild(verdict);
             }
-            actions.AddChild(button);
+            row.AddChild(copy);
+            button.AddChild(row);
+            button.Toggled += active => icon.Text = active ? "\u25cf" : "\u25cb";
+            parent.AddChild(button);
         }
-        actions.AddChild(UiKit.Button("Leave it for now", () => CloseRequested?.Invoke()));
     }
 
-    private static VBoxContainer CreateTab(TabContainer tabs, string heading)
+    private static PanelContainer Metric(string value, string label, string color = "ffffff")
     {
-        var margin = new MarginContainer { Name = heading };
-        margin.AddThemeConstantOverride("margin_left", 12);
-        margin.AddThemeConstantOverride("margin_right", 12);
-        margin.AddThemeConstantOverride("margin_top", 12);
-        margin.AddThemeConstantOverride("margin_bottom", 12);
-        tabs.AddChild(margin);
         var column = new VBoxContainer();
-        margin.AddChild(column);
-        return column;
+        column.AddThemeConstantOverride("separation", 4);
+        column.AddChild(UiKit.Text(value, 27));
+        column.AddChild(UiKit.Caption(label));
+        return UiKit.Card(column, color, 16);
     }
 
     public void ShowNotes(HouseholdCase session)
     {
-        ScenarioData scenario = session.Scenario;
-        Open(CasePanel.Notes, scenario.CaseLabel);
-        body.AddChild(UiKit.Text(scenario.Brief, 16));
-        body.AddChild(UiKit.Text($"{session.Resolved.Count}/{scenario.RequiredFindings} major problems resolved / {session.InspectionsRemaining}/{scenario.InspectionBudget} inspections left"));
-        body.AddChild(UiKit.Text("Walk with WASD or the arrow keys. Glowing edges mark devices you can examine. Approach one and press E. Read its history before taking action.", 13));
-        body.AddChild(new HSeparator());
-        body.AddChild(UiKit.Text("Collected evidence", 20));
+        ShowCaseFile(session, "Case");
+    }
 
-        if (session.Inspected.Count == 0)
+    private void ShowCaseFile(HouseholdCase session, string page)
+    {
+        ScenarioData scenario = session.Scenario;
+        Open(CasePanel.Notes, scenario.LevelName, "Case file");
+
+        foreach (string name in new[] { "Case", "Room usage", "Evidence" })
         {
-            body.AddChild(UiKit.Text("No readings yet. Look around the house before choosing your first inspection."));
+            string selected = name;
+            Nav(name, name.Replace(" ", "") + "Page", page == name, () => ShowCaseFile(session, selected));
         }
 
-        foreach (ApplianceData appliance in session.Appliances.Where(appliance => session.Inspected.Contains(appliance.Id)))
+        if (page == "Case")
         {
-            AddNotebookEntry(session, appliance);
+            body.AddChild(UiKit.Text(scenario.Title, 25));
+            body.AddChild(UiKit.Text(scenario.Summary, 18));
+            var row = new HBoxContainer();
+            row.AddChild(Metric($"{session.Resolved.Count} / {scenario.RequiredFindings}", "problems solved"));
+            row.AddChild(Metric(session.InspectionsRemaining.ToString(), "inspections left"));
+            body.AddChild(row);
+            int unfinished = session.Appliances.Count(item => session.Inspected.Contains(item.Id)
+                && !session.Resolved.Contains(item.Id) && !session.Cleared.Contains(item.Id));
+            Notice(body, unfinished > 0 ? $"{unfinished} unfinished inspection{(unfinished == 1 ? "" : "s")}" : "Your next step", unfinished > 0
+                ? "An amber clock marks devices you inspected but have not finished. Return to collect readings or choose a fix. Continuing costs no extra inspection."
+                : session.InspectionsRemaining > 0
+                    ? "Walk up to a device and press E. Read the free observation before deciding to inspect."
+                    : "Review the Evidence page. You can still fix devices you have already inspected.");
+            body.AddChild(UiKit.Caption("Need a lead? Room usage compares daytime and overnight demand. It is an optional tool, not another task to complete."));
+        }
+        else if (page == "Room usage")
+        {
+            UsageOverview(session);
+        }
+        else
+        {
+            if (session.Inspected.Count == 0)
+            {
+                Notice(body, "No inspections yet", "Your device readings will be collected here. Walk up to a highlighted appliance and press E.");
+            }
+
+            foreach (ApplianceData appliance in session.Appliances.Where(item => session.Inspected.Contains(item.Id)))
+            {
+                var entry = new VBoxContainer();
+                bool pending = !session.EvidenceAvailable(appliance.Id);
+                string state = pending ? "Readings not collected" : session.Resolved.Contains(appliance.Id) ? "Resolved" : session.Cleared.Contains(appliance.Id) ? "Normal use" : "Needs a decision";
+                entry.AddChild(UiKit.Caption(appliance.Room.ToUpperInvariant() + " / " + state));
+                entry.AddChild(UiKit.Text(appliance.Name, 20));
+                entry.AddChild(UiKit.Text(pending
+                    ? "Return to this device to collect its readings. The inspection is already paid for."
+                    : appliance.Evidence));
+                body.AddChild(UiKit.Card(entry));
+            }
         }
 
         if (session.InspectionsRemaining == 0)
         {
-            body.AddChild(new HSeparator());
-            body.AddChild(UiKit.Text("No inspections left. You can still act on devices you have inspected, or close this case with the problems resolved so far.", 13));
-            body.AddChild(UiKit.Button("Close investigation with current results", () => FinishRequested?.Invoke()));
+            footer.AddChild(UiKit.Button("Close case with current findings", () => FinishRequested?.Invoke()));
         }
+        PrimaryAction("Back to the household", () => CloseRequested?.Invoke());
     }
 
-    private void AddNotebookEntry(HouseholdCase session, ApplianceData appliance)
+    private void UsageOverview(HouseholdCase session)
     {
-        string statusSuffix = "";
+        body.AddChild(UiKit.Text("Compare rooms before choosing an inspection. High demand is a lead, not proof of waste.", 16));
+        var modes = new HBoxContainer();
+        var group = new ButtonGroup();
+        var day = UiKit.Button("Daytime / 14:00", () => { nightUsage = false; ShowCaseFile(session, "Room usage"); });
+        var night = UiKit.Button("Overnight / 02:00", () => { nightUsage = true; ShowCaseFile(session, "Room usage"); });
+        day.ToggleMode = night.ToggleMode = true;
+        day.ButtonGroup = night.ButtonGroup = group;
+        day.ButtonPressed = !nightUsage;
+        night.ButtonPressed = nightUsage;
+        modes.AddChild(day);
+        modes.AddChild(night);
+        body.AddChild(modes);
+        var readings = session.Appliances.Select(item => item.Room).Distinct()
+            .Select(room => (Room: room, Watts: session.RoomPower(room, nightUsage))).OrderByDescending(item => item.Watts).ToArray();
+        double maximum = Math.Max(1, readings.Max(item => item.Watts));
 
-        if (session.Resolved.Contains(appliance.Id))
+        var chart = new VBoxContainer();
+        chart.AddThemeConstantOverride("separation", 14);
+        body.AddChild(UiKit.Card(chart, "ffffff", 16));
+
+        foreach (var reading in readings)
         {
-            statusSuffix = " / RESOLVED";
+            var row = new VBoxContainer();
+            row.AddThemeConstantOverride("separation", 5);
+            var heading = new HBoxContainer();
+            var room = UiKit.Text(reading.Room, 17);
+            room.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+            heading.AddChild(room);
+            heading.AddChild(UiKit.Text($"{reading.Watts:0} W", 17, false));
+            row.AddChild(heading);
+            row.AddChild(new ProgressBar { Value = reading.Watts / maximum * 100, ShowPercentage = false, CustomMinimumSize = new Vector2(0, 7) });
+            chart.AddChild(row);
         }
-        else if (session.Cleared.Contains(appliance.Id))
-        {
-            statusSuffix = " / CHECKED";
-        }
-        body.AddChild(UiKit.Text(appliance.Name + " / " + appliance.Room + statusSuffix, 17));
-        body.AddChild(UiKit.Text($"{appliance.Usage.Watts} W / {appliance.Usage.OperatingTime}\nChange: {appliance.Usage.RecentChange}\nOvernight: {appliance.Usage.Overnight}\n{appliance.Evidence}", 13));
+        body.AddChild(UiKit.Caption("Illustrative recorded power for this case. Bars compare rooms in the selected period; fixes update the readings."));
     }
 
     public void ShowPause()
     {
-        Open(CasePanel.Pause, "Investigation paused");
-        body.AddChild(UiKit.Text("WASD / arrows - move\nE - examine a nearby device\nN - case notes\nEsc - close a page or pause", 17));
-        body.AddChild(UiKit.Button("Continue investigation", () => ResumeRequested?.Invoke()));
-        body.AddChild(UiKit.Button("Start this case again", () => RestartRequested?.Invoke()));
+        Open(CasePanel.Pause, "Take a moment", "Investigation paused");
+        body.AddChild(UiKit.Text("WASD / arrows   Move\nE   Examine a device\nN   Case file and optional room usage\nEsc   Return to the household", 18));
+        body.AddChild(SoundEffects.CreateVolumeControl());
+        body.AddChild(UiKit.Button("Restart this case", () => RestartRequested?.Invoke()));
         body.AddChild(UiKit.Button("Return to main menu", () => MenuRequested?.Invoke()));
+        PrimaryAction("Continue investigating", () => ResumeRequested?.Invoke()).GrabFocus();
     }
 
     public void ShowResults(HouseholdCase session, CaseResult result)
     {
-        ScenarioData scenario = session.Scenario;
-        Open(CasePanel.Results, session.Solved ? "Case solved" : "Investigation closed");
-        body.AddChild(UiKit.Text($"{result.Medal} / {result.Score} of {result.MaximumScore} points", 30));
-        body.AddChild(UiKit.Text($"{scenario.LevelName} / {scenario.Difficulty} / x{scenario.ScoreMultiplier:0.##} score", 15));
-        body.AddChild(UiKit.Text(ProgressStore.CompletionSummary, 16));
-        body.AddChild(UiKit.Text(result.IsNewBest ? "New personal best!" : $"Personal best: {result.PreviousBest} points", 16));
-        body.AddChild(UiKit.Text($"{result.Correct}/{scenario.RequiredFindings} major problems resolved / {result.InspectionsUsed}/{scenario.InspectionBudget} inspections used\nIncorrect actions: {result.Wrong}"));
-        body.AddChild(new HSeparator());
-        body.AddChild(UiKit.Text("Estimated monthly savings", 20));
-        body.AddChild(UiKit.Text($"{result.MonthlyKwh:0.0} kWh     EUR {result.MonthlyCost:0.00}     {result.MonthlyEmissions:0.0} kg CO2", 22));
-        body.AddChild(UiKit.Text($"Illustrative case values: 30 days, EUR {scenario.PricePerKwh:0.00}/kWh, {scenario.EmissionsPerKwh:0.00} kg CO2/kWh.", 11));
-
-        foreach (ApplianceData appliance in session.Appliances.Where(appliance => appliance.MajorProblem))
-        {
-            string verdict = session.Resolved.Contains(appliance.Id) ? "RESOLVED" : "MISSED";
-            body.AddChild(UiKit.Text($"{verdict} / {appliance.Name}\n{appliance.CorrectAction.Text}", 13));
-        }
-        body.AddChild(UiKit.Text($"+{HouseholdCase.PointsPerProblem} per major problem resolved, +{HouseholdCase.UnusedInspectionBonus} per unused inspection after resolving a problem; -{HouseholdCase.WrongActionPenalty} per incorrect action, -{HouseholdCase.UnhelpfulInspectionPenalty} per inspection of a non-major device. Clean solved cases earn +50 before the level multiplier. Gold: 95% with no wrong actions; Silver: 75%. Score cannot fall below zero.", 11));
-        body.AddChild(new HSeparator());
-        body.AddChild(UiKit.Text(ProgressStore.CompletionSummary, 17));
-        var completed = UiKit.Text(string.Join("\n", ScenarioCatalog.Levels.Select(level =>
-            $"{(ProgressStore.IsLevelCompleted(level.Id) ? "Completed" : "Not completed")} / {level.Name}")), 14);
-        completed.Name = "CompletedLevels";
-        body.AddChild(completed);
-        AddResultButtons(session.Solved);
+        ShowReport(session, result, "Impact");
     }
 
-    private void AddResultButtons(bool solved)
+    private void ShowReport(HouseholdCase session, CaseResult result, string page)
     {
-        var retry = UiKit.Button("Retry", () => RestartRequested?.Invoke());
-        retry.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-        footer.AddChild(retry);
-        var another = UiKit.Button("New case", () => NewCaseRequested?.Invoke());
-        another.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-        footer.AddChild(another);
+        ScenarioData scenario = session.Scenario;
+        Open(CasePanel.Results, session.Solved ? "You found the hidden watts." : "Investigation closed", scenario.LevelName + " / Case report");
+        Nav("Your impact", "ImpactPage", page == "Impact", () => ShowReport(session, result, "Impact"));
+        Nav("Findings", "DetailsPage", page == "Findings", () => ShowReport(session, result, "Findings"));
+        Nav("Calculations", "CalculationsPage", page == "Calculations", () => ShowReport(session, result, "Calculations"));
 
-        if (solved && ScenarioCatalog.HasNextLevel)
+        if (page == "Impact")
         {
-            var next = UiKit.Button("Next home", () => NextLevelRequested?.Invoke());
-            next.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-            footer.AddChild(next);
+            var hero = new HBoxContainer();
+            var score = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
+            var label = UiKit.Text($"{result.Medal} / {result.Score} pts", 34);
+            label.AddThemeColorOverride("font_color", new Color("edf4df"));
+            score.AddChild(label);
+            var best = UiKit.Caption(result.IsNewBest ? "NEW PERSONAL BEST" : $"Personal best: {result.PreviousBest} points");
+            best.AddThemeColorOverride("font_color", new Color("bfdbc9"));
+            score.AddChild(best);
+            hero.AddChild(score);
+            var solved = UiKit.Text($"{result.Correct}/{scenario.RequiredFindings}\nproblems solved", 20);
+            solved.CustomMinimumSize = new Vector2(180, 0);
+            solved.AddThemeColorOverride("font_color", new Color("edf4df"));
+            hero.AddChild(solved);
+            body.AddChild(UiKit.Card(hero, "244d39", 22));
+            var impact = new HBoxContainer();
+            impact.AddChild(Metric($"{result.MonthlyKwh:0.0} kWh", "electricity saved / month"));
+            impact.AddChild(Metric($"EUR {result.MonthlyCost:0.00}", "bill reduction / month"));
+            impact.AddChild(Metric($"{result.MonthlyEmissions:0.0} kg", "CO2 avoided / month"));
+            body.AddChild(impact);
+            body.AddChild(UiKit.Caption($"{result.InspectionsUsed} inspections used  /  {result.Wrong} incorrect fixes "));
+            body.AddChild(UiKit.Caption("Savings are estimates. Open Calculations to see how they were worked out."));
         }
-        var menu = UiKit.Button("Main menu", () => MenuRequested?.Invoke());
-        menu.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-        footer.AddChild(menu);
-        retry.GrabFocus();
+        else if (page == "Findings")
+        {
+            foreach (ApplianceData appliance in session.Appliances.Where(item => item.MajorProblem))
+            {
+                var finding = new VBoxContainer();
+                finding.AddChild(UiKit.Caption(session.Resolved.Contains(appliance.Id) ? "RESOLVED" : "MISSED"));
+                finding.AddChild(UiKit.Text(appliance.Name + $" / {appliance.DailySavingsKwh:0.00} kWh per day", 20));
+                finding.AddChild(UiKit.Text(appliance.CorrectAction.Text));
+                body.AddChild(UiKit.Card(finding));
+            }
+            body.AddChild(UiKit.Button("Replay this case", () => RestartRequested?.Invoke()));
+            body.AddChild(UiKit.Button("Try another case in this home", () => NewCaseRequested?.Invoke()));
+        }
+        else
+        {
+            ShowResultCalculations(session, result);
+        }
+        footer.AddChild(UiKit.Button("Main menu", () => MenuRequested?.Invoke()));
+
+        if (session.Solved && ScenarioCatalog.HasNextLevel)
+        {
+            PrimaryAction("Next household", () => NextLevelRequested?.Invoke(), "NextHousehold").GrabFocus();
+        }
+        else
+        {
+            PrimaryAction("Try another case", () => NewCaseRequested?.Invoke()).GrabFocus();
+        }
+    }
+
+    private void ShowResultCalculations(HouseholdCase session, CaseResult result)
+    {
+        ScenarioData scenario = session.Scenario;
+        var columns = new HBoxContainer { Name = "ResultCalculations" };
+        columns.AddThemeConstantOverride("separation", 20);
+        body.AddChild(columns);
+        var savings = new VBoxContainer();
+        savings.AddChild(UiKit.Text("Estimated savings", 21));
+        double daily = result.MonthlyKwh / 30;
+        var formulas = new[]
+        {
+            ("ELECTRICITY / 30 DAYS", $"{daily:0.###} kWh/day × 30 days = {result.MonthlyKwh:0.0} kWh"),
+            ("BILL REDUCTION", $"{result.MonthlyKwh:0.0} kWh × EUR {scenario.PricePerKwh:0.00}/kWh = EUR {result.MonthlyCost:0.00}"),
+            ("EMISSIONS AVOIDED", $"{result.MonthlyKwh:0.0} kWh × {scenario.EmissionsPerKwh:0.00} kg CO2/kWh = {result.MonthlyEmissions:0.0} kg CO2")
+        };
+
+        foreach (var formula in formulas)
+        {
+            var block = new VBoxContainer();
+            block.AddThemeConstantOverride("separation", 4);
+            block.AddChild(UiKit.Caption(formula.Item1));
+            block.AddChild(UiKit.Text(formula.Item2, 16));
+            savings.AddChild(block);
+        }
+        savings.AddChild(UiKit.Caption("Based only on the problems you resolved. Values are rounded and use illustrative case assumptions."));
+        columns.AddChild(UiKit.Card(savings));
+        int fixes = result.Correct * HouseholdCase.PointsPerProblem;
+        int unused = result.Correct > 0 ? session.InspectionsRemaining * HouseholdCase.UnusedInspectionBonus : 0;
+        int normalInspections = session.Appliances.Count(item => session.Inspected.Contains(item.Id) && !item.MajorProblem);
+        int clean = session.Solved && result.Wrong == 0 && result.InspectionsUsed == result.Correct ? 50 : 0;
+        int mistakes = result.Wrong * HouseholdCase.WrongActionPenalty;
+        int normalPenalty = normalInspections * HouseholdCase.UnhelpfulInspectionPenalty;
+        int subtotal = fixes + unused + clean - mistakes - normalPenalty;
+        var points = new VBoxContainer();
+        points.AddThemeConstantOverride("separation", 6);
+        points.AddChild(UiKit.Text("Your score", 21));
+        var rows = new[]
+        {
+            ("Problems resolved", $"+{fixes}"),
+            ("Unused inspections", $"+{unused}"),
+            ("Clean investigation bonus", $"+{clean}"),
+            ("Incorrect fixes", mistakes > 0 ? $"−{mistakes}" : "0"),
+            ("Inspections of normal devices", normalPenalty > 0 ? $"−{normalPenalty}" : "0"),
+            ("Subtotal", subtotal.ToString()),
+            ("Difficulty multiplier", $"×{scenario.ScoreMultiplier:0.##}"),
+            ("Final score", $"{result.Score} pts")
+        };
+
+        foreach (var entry in rows)
+        {
+            var row = new HBoxContainer();
+            var label = UiKit.Text(entry.Item1, 15);
+            label.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+            row.AddChild(label);
+            row.AddChild(UiKit.Text(entry.Item2, 16, false));
+            points.AddChild(row);
+        }
+        points.AddChild(UiKit.Caption("Clean bonus: no incorrect fixes or normal-device inspections. Scores are rounded to whole points, with a minimum of 0."));
+        columns.AddChild(UiKit.Card(points));
     }
 
     public bool BlocksWorldClick(Vector2 point)

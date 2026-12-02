@@ -98,6 +98,7 @@ public static class ScenarioCatalog
                         LevelScene = level.Scene,
                         Difficulty = level.Difficulty,
                         ScoreMultiplier = level.ScoreMultiplier,
+                        TimingZoneWidth = level.TimingZoneWidth,
                         Summary = item.Summary,
                         Brief = item.Brief,
                         InspectionBudget = level.InspectionBudget,
@@ -135,10 +136,12 @@ public static class ScenarioCatalog
             NodePath = device.NodePath,
             Observation = state.Observation,
             PreInspectionHint = state.PreInspectionHint,
+            Dialogue = state.Dialogue,
             Evidence = state.Evidence,
             MajorProblem = state.MajorProblem,
             DailySavingsKwh = state.DailySavingsKwh,
             Usage = state.Usage,
+            Load = state.Load,
             Actions = state.Actions
         };
     }
@@ -182,6 +185,8 @@ public static class ScenarioCatalog
     {
         string context = $"Case '{scenario.Id}': ";
         Require(!string.IsNullOrWhiteSpace(scenario.Title), context + "Title is required.");
+        Require(double.IsFinite(scenario.TimingZoneWidth) && scenario.TimingZoneWidth > 0 && scenario.TimingZoneWidth <= 1,
+            context + "TimingZoneWidth must be greater than 0 and at most 1 (fraction of the timing bar).");
         Require(!string.IsNullOrWhiteSpace(scenario.LevelName), context + "LevelName is required.");
         Require(!string.IsNullOrWhiteSpace(scenario.LevelScene) && scenario.LevelScene.StartsWith("res://scenes/levels/") && scenario.LevelScene.EndsWith(".tscn"), context + "LevelScene must reference a household scene.");
         Require(!string.IsNullOrWhiteSpace(scenario.Brief), context + "Brief is required.");
@@ -210,12 +215,25 @@ public static class ScenarioCatalog
         Require(!string.IsNullOrWhiteSpace(appliance.Room), context + "Room is required.");
         Require(!string.IsNullOrWhiteSpace(appliance.Observation), context + "Observation is required.");
         Require(!string.IsNullOrWhiteSpace(appliance.PreInspectionHint), context + "PreInspectionHint is required.");
+        Require(appliance.Dialogue != null && !string.IsNullOrWhiteSpace(appliance.Dialogue.Question)
+            && !string.IsNullOrWhiteSpace(appliance.Dialogue.Reply), context + "A homeowner question and reply are required.");
+        Require(appliance.Dialogue.FollowUps != null && appliance.Dialogue.FollowUps.All(question => question != null
+            && !string.IsNullOrWhiteSpace(question.Topic) && !string.IsNullOrWhiteSpace(question.Question)
+            && !string.IsNullOrWhiteSpace(question.Reply)), context + "Follow-up questions need a topic, question and reply.");
+        Require(appliance.Dialogue.FollowUps.Select(question => question.Topic).Distinct().Count() == appliance.Dialogue.FollowUps.Count,
+            context + "Follow-up topics must be unique.");
         Require(!string.IsNullOrWhiteSpace(appliance.Evidence), context + "Evidence is required.");
         Require(appliance.Actions != null && appliance.Actions.Count >= 2, context + "At least two actions are required.");
         Require(appliance.Actions.All(action => action != null && !string.IsNullOrWhiteSpace(action.Text)), context + "Actions need text.");
         Require(appliance.Actions.Count(action => action.IsCorrect) == 1, context + "Exactly one action must be correct.");
         Require(double.IsFinite(appliance.DailySavingsKwh) && appliance.DailySavingsKwh >= 0, context + "DailySavingsKwh must be nonnegative.");
         Require(appliance.MajorProblem == (appliance.DailySavingsKwh > 0), context + "Only major problems should have positive savings.");
+        LoadProfile load = appliance.Load;
+        Require(load != null && double.IsFinite(load.TestWatts) && load.TestWatts > 0, context + "A positive meter test wattage is required.");
+        Require(new[] { load.DayWatts, load.NightWatts, load.EfficientDayWatts, load.EfficientNightWatts, load.LoggedHours, load.NecessaryHours }.All(value => double.IsFinite(value) && value >= 0), context + "Meter profiles must be finite and nonnegative.");
+        Require(load.NecessaryHours <= load.LoggedHours && load.LoggedHours <= 24, context + "Meter hours must fit a day.");
+        Require(!string.IsNullOrWhiteSpace(load.Routine), context + "Meter routine is required.");
+        Require(Math.Abs(load.AvoidableKwh - appliance.DailySavingsKwh) < 0.001, context + "Meter calculation must agree with daily savings.");
         Require(appliance.Usage != null, context + "Usage readings are required.");
         Require(appliance.Usage.Watts > 0, context + "Watts must be positive.");
         Require(!string.IsNullOrWhiteSpace(appliance.Usage.OperatingTime), context + "OperatingTime is required.");

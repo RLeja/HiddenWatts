@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://xcnutns6fybx" path="res://assets/levels/kitchen.png" id="3_akn6u"]
 [ext_resource type="Texture2D" uid="uid://p2lg6tbv7pgg" path="res://assets/levels/appliances.png" id="4_weo7d"]
 [ext_resource type="Texture2D" uid="uid://cmev4xs7m0grf" path="res://assets/levels/interiors.png" id="5_olbmi"]
+[ext_resource type="Texture2D" uid="uid://522xunqumd7f" path="res://assets/levels/kenney/ElectricPiano.png" id="Texture_Additional"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gfpmv"]
 texture = ExtResource("2_4bjv5")
@@ -359,6 +360,9 @@ size = Vector2(8, 352)
 
 [sub_resource type="RectangleShape2D" id="PlayerBoundary3"]
 size = Vector2(8, 352)
+
+[sub_resource type="RectangleShape2D" id="Shape_Additional"]
+size = Vector2(24, 6)
 
 [node name="Level" type="Node2D" unique_id=966154445]
 y_sort_enabled = true
@@ -1211,3 +1215,18 @@ shape = SubResource("PlayerBoundary2")
 [node name="Edge3" type="CollisionShape2D" parent="PlayerCollisionBoundary" unique_id=1029021158]
 position = Vector2(644, 304)
 shape = SubResource("PlayerBoundary3")
+
+[node name="AdditionalElectronics" type="Node2D" parent="." unique_id=500187469]
+y_sort_enabled = true
+
+[node name="ElectricPiano" type="Sprite2D" parent="AdditionalElectronics" unique_id=546295859]
+texture_filter = 1
+position = Vector2(448, 264)
+texture = ExtResource("Texture_Additional")
+offset = Vector2(0, -16)
+
+[node name="Footprint" type="StaticBody2D" parent="AdditionalElectronics/ElectricPiano" unique_id=1320966361]
+
+[node name="Shape" type="CollisionShape2D" parent="AdditionalElectronics/ElectricPiano/Footprint" unique_id=807138293]
+position = Vector2(0, -3)
+shape = SubResource("Shape_Additional")

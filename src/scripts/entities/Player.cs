@@ -1,4 +1,5 @@
 using Godot;
+using HiddenWatts.Scripts.Ui;
 
 namespace HiddenWatts.Scripts.Entities;
 
@@ -9,6 +10,8 @@ public partial class Player : CharacterBody2D
 	private AnimatedSprite2D sprite;
 	private RayCast2D facingRay;
 	private CollisionShape2D collider;
+	private float stepDistance;
+	private bool alternateStep;
 	private string facingName = "Down";
 
 	[Export(PropertyHint.Range, "1,64,1")]
@@ -44,7 +47,21 @@ public partial class Player : CharacterBody2D
 		{
 			UpdateFacing(direction);
 		}
+		Vector2 previousPosition = GlobalPosition;
 		movement.Move(this, direction);
+		stepDistance += previousPosition.DistanceTo(GlobalPosition);
+
+		if (stepDistance >= 18)
+		{
+			stepDistance = 0;
+			alternateStep = !alternateStep;
+			SoundEffects.Play(this, alternateStep ? "Footstep1" : "Footstep2", 0.35f);
+		}
+
+		if (!isMoving)
+		{
+			stepDistance = 0;
+		}
 		PlayAnimation(isMoving);
 	}
 

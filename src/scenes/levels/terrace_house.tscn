@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cmev4xs7m0grf" path="res://assets/levels/interiors.png" id="5_bg54h"]
 [ext_resource type="Texture2D" uid="uid://cvbcw1ipg7cij" path="res://assets/levels/fixtures_BA.png" id="6_ly68c"]
 [ext_resource type="Texture2D" uid="uid://bt2jp06q0cp82" path="res://assets/levels/textiles_BA.png" id="7_4aywc"]
+[ext_resource type="Texture2D" uid="uid://d86xms68uq2g" path="res://assets/levels/kenney/WashingMachine.png" id="Texture_Additional"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bwxme"]
 texture = ExtResource("2_gfk0u")
@@ -231,288 +232,6 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_bwxme")
 sources/1 = SubResource("TileSetAtlasSource_cqm60")
 sources/2 = SubResource("TileSetAtlasSource_bg54h")
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_1ovdv"]
-size = Vector2(14, 15.401408)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wqafh"]
-size = Vector2(14, 15.401408)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fuuyw"]
-size = Vector2(14, 15.428571)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_80cff"]
-size = Vector2(14, 15.401408)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2idap"]
-atlas = ExtResource("5_bg54h")
-region = Rect2(117, 216, 38, 21)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_n74ty"]
-size = Vector2(36, 15.750012)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ap60n"]
-atlas = ExtResource("5_bg54h")
-region = Rect2(64, 341, 16, 26)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ofj1f"]
-size = Vector2(11, 6.5000014)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_s76b4"]
-size = Vector2(14, 13.000002)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_dc68u"]
-atlas = ExtResource("5_bg54h")
-region = Rect2(3, 674, 43, 28)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bwxme"]
-atlas = ExtResource("5_bg54h")
-region = Rect2(1, 572, 14, 22)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_cqm60"]
-atlas = ExtResource("5_bg54h")
-region = Rect2(17, 617, 14, 15)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_3jqgv"]
-size = Vector2(36, 15.750012)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ew44m"]
-size = Vector2(11, 6)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_lvme4"]
-atlas = ExtResource("4_4aywc")
-region = Rect2(66, 80, 12, 15)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_uhyiy"]
-atlas = ExtResource("4_4aywc")
-region = Rect2(226, 85, 12, 25)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_73qr2"]
-size = Vector2(12, 20)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ddu5b"]
-atlas = ExtResource("6_ly68c")
-region = Rect2(16, 64, 63, 32)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fthip"]
-size = Vector2(64, 24)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_o4rc1"]
-atlas = ExtResource("4_4aywc")
-region = Rect2(273, 92, 14, 18)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_4huyv"]
-size = Vector2(13.454529, 12)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jm1pc"]
-atlas = ExtResource("7_4aywc")
-region = Rect2(112, 66, 64, 28)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_lgdbu"]
-atlas = ExtResource("5_bg54h")
-region = Rect2(130, 362, 28, 13)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_lbx2p"]
-size = Vector2(13, 6)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qs7fm"]
-atlas = ExtResource("4_4aywc")
-region = Rect2(244, 1, 25, 28)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_u7hpn"]
-size = Vector2(21.812492, 4.7043457)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_5ck3n"]
-size = Vector2(14, 13)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6ie4m"]
-size = Vector2(30, 12)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ni0pp"]
-atlas = ExtResource("4_4aywc")
-region = Rect2(112, 128, 32, 22)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_jwa6k"]
-size = Vector2(30, 24)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_e6eqm"]
-atlas = ExtResource("5_bg54h")
-region = Rect2(192, 1142, 32, 33)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_g6j74"]
-size = Vector2(30, 12)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_boqpl"]
-atlas = ExtResource("5_bg54h")
-region = Rect2(213, 704, 23, 31)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_qd6a2"]
-size = Vector2(15, 15)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_cq8wc"]
-size = Vector2(14, 10)
-
-[sub_resource type="RectangleShape2D" id="PlayerCollisionFix0"]
-size = Vector2(14.666667, 12.4000006)
-
-[sub_resource type="RectangleShape2D" id="PlayerCollisionFix1"]
-size = Vector2(11, 6.50000143)
-
-[sub_resource type="RectangleShape2D" id="PlayerCollisionFix2"]
-size = Vector2(11, 6.50000143)
-
-[sub_resource type="RectangleShape2D" id="PlayerCollisionFix3"]
-size = Vector2(11, 6.50000143)
-
-[sub_resource type="RectangleShape2D" id="PlayerCollisionFix4"]
-size = Vector2(11, 6.50000143)
-
-[sub_resource type="RectangleShape2D" id="PlayerCollisionFix5"]
-size = Vector2(11, 6.50000143)
-
-[sub_resource type="RectangleShape2D" id="PlayerCollisionFix6"]
-size = Vector2(10.5, 20)
-
-[sub_resource type="RectangleShape2D" id="PlayerCollisionFix7"]
-size = Vector2(61, 24)
-
-[sub_resource type="RectangleShape2D" id="PlayerCollisionFix8"]
-size = Vector2(21.8124924, 4.7043457)
-
-[sub_resource type="RectangleShape2D" id="PlayerCollisionFix9"]
-size = Vector2(14, 10)
-
-[sub_resource type="RectangleShape2D" id="PlayerCollisionFix10"]
-size = Vector2(14, 10)
-
-[sub_resource type="RectangleShape2D" id="PlayerCollisionFix11"]
-size = Vector2(14, 10)
-
-[sub_resource type="RectangleShape2D" id="PlayerCollisionFix12"]
-size = Vector2(14, 10)
-
-[sub_resource type="RectangleShape2D" id="PlayerCollisionFix13"]
-size = Vector2(14, 10)
-
-[sub_resource type="RectangleShape2D" id="PlayerCollisionFix14"]
-size = Vector2(14, 10)
-
-[sub_resource type="RectangleShape2D" id="PlayerBoundary0"]
-size = Vector2(256, 8)
-
-[sub_resource type="RectangleShape2D" id="PlayerBoundary1"]
-size = Vector2(256, 8)
-
-[sub_resource type="RectangleShape2D" id="PlayerBoundary2"]
-size = Vector2(8, 752)
-
-[sub_resource type="RectangleShape2D" id="PlayerBoundary3"]
-size = Vector2(8, 752)
-
-[sub_resource type="RectangleShape2D" id="TargetedCollision0"]
-size = Vector2(14.666667, 13.9500008)
-
-[sub_resource type="RectangleShape2D" id="TargetedCollision1"]
-size = Vector2(15.666667, 21.6000004)
-
-[sub_resource type="RectangleShape2D" id="TargetedCollision2"]
-size = Vector2(15.666667, 21.6000004)
-
-[sub_resource type="RectangleShape2D" id="TargetedCollision3"]
-size = Vector2(15.666667, 21.5999985)
-
-[sub_resource type="RectangleShape2D" id="TargetedCollision4"]
-size = Vector2(15.666667, 21.6000004)
-
-[sub_resource type="RectangleShape2D" id="TargetedCollision5"]
-size = Vector2(37.6607132, 15.7500124)
-
-[sub_resource type="RectangleShape2D" id="TargetedCollision6"]
-size = Vector2(14, 13)
-
-[sub_resource type="RectangleShape2D" id="TargetedCollision7"]
-size = Vector2(14, 13)
-
-[sub_resource type="RectangleShape2D" id="TargetedCollision8"]
-size = Vector2(12, 11)
-
-[sub_resource type="RectangleShape2D" id="TargetedCollision9"]
-size = Vector2(12, 11)
-
-[sub_resource type="RectangleShape2D" id="TargetedCollision10"]
-size = Vector2(12, 7.49999952)
-
-[sub_resource type="RectangleShape2D" id="TargetedCollision11"]
-size = Vector2(37.6607132, 15.7500124)
-
-[sub_resource type="RectangleShape2D" id="TargetedCollision12"]
-size = Vector2(11, 8)
-
-[sub_resource type="RectangleShape2D" id="TargetedCollision13"]
-size = Vector2(12, 7.49999952)
-
-[sub_resource type="RectangleShape2D" id="TargetedCollision14"]
-size = Vector2(10.5, 16.1290321)
-
-[sub_resource type="RectangleShape2D" id="TargetedCollision15"]
-size = Vector2(61, 26)
-
-[sub_resource type="RectangleShape2D" id="TargetedCollision16"]
-size = Vector2(12.7272739, 13.8461542)
-
-[sub_resource type="RectangleShape2D" id="TargetedCollision17"]
-size = Vector2(13, 8)
-
-[sub_resource type="RectangleShape2D" id="TargetedCollision18"]
-size = Vector2(23.6515579, 25.3173637)
-
-[sub_resource type="RectangleShape2D" id="TargetedCollision19"]
-size = Vector2(15.5428572, 10.3999996)
-
-[sub_resource type="RectangleShape2D" id="TargetedCollision20"]
-size = Vector2(31.6000004, 16.7999992)
-
-[sub_resource type="RectangleShape2D" id="TargetedCollision21"]
-size = Vector2(30, 12)
-
-[sub_resource type="RectangleShape2D" id="TargetedCollision22"]
-size = Vector2(30, 10)
-
-[sub_resource type="RectangleShape2D" id="TargetedCollision23"]
-size = Vector2(30, 10)
-
-[sub_resource type="RectangleShape2D" id="TargetedCollision24"]
-size = Vector2(30, 10)
-
-[sub_resource type="RectangleShape2D" id="TargetedCollision25"]
-size = Vector2(16, 10)
-
-[sub_resource type="RectangleShape2D" id="TargetedCollision26"]
-size = Vector2(16, 10)
-
-[sub_resource type="RectangleShape2D" id="TargetedCollision27"]
-size = Vector2(16, 10)
-
-[sub_resource type="RectangleShape2D" id="TargetedCollision28"]
-size = Vector2(16, 10)
-
-[sub_resource type="RectangleShape2D" id="TargetedCollision29"]
-size = Vector2(14, 10)
-
-[sub_resource type="RectangleShape2D" id="TargetedCollision30"]
-size = Vector2(14, 10)
-
-[sub_resource type="RectangleShape2D" id="TargetedCollision31"]
-size = Vector2(14, 10)
-
-[sub_resource type="RectangleShape2D" id="TargetedCollision32"]
-size = Vector2(14, 10)
-
-[sub_resource type="RectangleShape2D" id="TargetedCollision33"]
-size = Vector2(14, 10)
-
-[sub_resource type="RectangleShape2D" id="TargetedCollision34"]
-size = Vector2(14, 10)
 
 [sub_resource type="RectangleShape2D" id="WallCollision0"]
 size = Vector2(240, 16)
@@ -868,6 +587,189 @@ size = Vector2(176, 16)
 [sub_resource type="RectangleShape2D" id="WallCollision117"]
 size = Vector2(16, 16)
 
+[sub_resource type="RectangleShape2D" id="TargetedCollision0"]
+size = Vector2(14.666667, 13.950001)
+
+[sub_resource type="RectangleShape2D" id="TargetedCollision1"]
+size = Vector2(15.666667, 21.6)
+
+[sub_resource type="RectangleShape2D" id="TargetedCollision2"]
+size = Vector2(15.666667, 21.6)
+
+[sub_resource type="RectangleShape2D" id="TargetedCollision3"]
+size = Vector2(15.666667, 21.599998)
+
+[sub_resource type="RectangleShape2D" id="TargetedCollision4"]
+size = Vector2(15.666667, 21.6)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2idap"]
+atlas = ExtResource("5_bg54h")
+region = Rect2(117, 216, 38, 21)
+
+[sub_resource type="RectangleShape2D" id="TargetedCollision5"]
+size = Vector2(37.660713, 15.750012)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ap60n"]
+atlas = ExtResource("5_bg54h")
+region = Rect2(64, 341, 16, 26)
+
+[sub_resource type="RectangleShape2D" id="TargetedCollision6"]
+size = Vector2(14, 13)
+
+[sub_resource type="RectangleShape2D" id="TargetedCollision7"]
+size = Vector2(14, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dc68u"]
+atlas = ExtResource("5_bg54h")
+region = Rect2(3, 674, 43, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bwxme"]
+atlas = ExtResource("5_bg54h")
+region = Rect2(1, 572, 14, 22)
+
+[sub_resource type="RectangleShape2D" id="TargetedCollision8"]
+size = Vector2(12, 11)
+
+[sub_resource type="RectangleShape2D" id="TargetedCollision9"]
+size = Vector2(12, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cqm60"]
+atlas = ExtResource("5_bg54h")
+region = Rect2(17, 617, 14, 15)
+
+[sub_resource type="RectangleShape2D" id="TargetedCollision10"]
+size = Vector2(12, 7.4999995)
+
+[sub_resource type="RectangleShape2D" id="TargetedCollision11"]
+size = Vector2(37.660713, 15.750012)
+
+[sub_resource type="RectangleShape2D" id="TargetedCollision12"]
+size = Vector2(11, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lvme4"]
+atlas = ExtResource("4_4aywc")
+region = Rect2(66, 80, 12, 15)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ofj1f"]
+size = Vector2(11, 6.5000014)
+
+[sub_resource type="RectangleShape2D" id="TargetedCollision13"]
+size = Vector2(12, 7.4999995)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uhyiy"]
+atlas = ExtResource("4_4aywc")
+region = Rect2(226, 85, 12, 25)
+
+[sub_resource type="RectangleShape2D" id="TargetedCollision14"]
+size = Vector2(10.5, 16.129032)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ddu5b"]
+atlas = ExtResource("6_ly68c")
+region = Rect2(16, 64, 63, 32)
+
+[sub_resource type="RectangleShape2D" id="TargetedCollision15"]
+size = Vector2(61, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o4rc1"]
+atlas = ExtResource("4_4aywc")
+region = Rect2(273, 92, 14, 18)
+
+[sub_resource type="RectangleShape2D" id="TargetedCollision16"]
+size = Vector2(12.727274, 13.846154)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jm1pc"]
+atlas = ExtResource("7_4aywc")
+region = Rect2(112, 66, 64, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lgdbu"]
+atlas = ExtResource("5_bg54h")
+region = Rect2(130, 362, 28, 13)
+
+[sub_resource type="RectangleShape2D" id="TargetedCollision17"]
+size = Vector2(13, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qs7fm"]
+atlas = ExtResource("4_4aywc")
+region = Rect2(244, 1, 25, 28)
+
+[sub_resource type="RectangleShape2D" id="TargetedCollision18"]
+size = Vector2(23.651558, 25.317364)
+
+[sub_resource type="RectangleShape2D" id="TargetedCollision19"]
+size = Vector2(15.542857, 10.4)
+
+[sub_resource type="RectangleShape2D" id="TargetedCollision20"]
+size = Vector2(31.6, 16.8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ni0pp"]
+atlas = ExtResource("4_4aywc")
+region = Rect2(112, 128, 32, 22)
+
+[sub_resource type="RectangleShape2D" id="TargetedCollision21"]
+size = Vector2(30, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e6eqm"]
+atlas = ExtResource("5_bg54h")
+region = Rect2(192, 1142, 32, 33)
+
+[sub_resource type="RectangleShape2D" id="TargetedCollision22"]
+size = Vector2(30, 10)
+
+[sub_resource type="RectangleShape2D" id="TargetedCollision23"]
+size = Vector2(30, 10)
+
+[sub_resource type="RectangleShape2D" id="TargetedCollision24"]
+size = Vector2(30, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_boqpl"]
+atlas = ExtResource("5_bg54h")
+region = Rect2(213, 704, 23, 31)
+
+[sub_resource type="RectangleShape2D" id="TargetedCollision25"]
+size = Vector2(16, 10)
+
+[sub_resource type="RectangleShape2D" id="TargetedCollision26"]
+size = Vector2(16, 10)
+
+[sub_resource type="RectangleShape2D" id="TargetedCollision27"]
+size = Vector2(16, 10)
+
+[sub_resource type="RectangleShape2D" id="TargetedCollision28"]
+size = Vector2(16, 10)
+
+[sub_resource type="RectangleShape2D" id="TargetedCollision29"]
+size = Vector2(14, 10)
+
+[sub_resource type="RectangleShape2D" id="TargetedCollision30"]
+size = Vector2(14, 10)
+
+[sub_resource type="RectangleShape2D" id="TargetedCollision31"]
+size = Vector2(14, 10)
+
+[sub_resource type="RectangleShape2D" id="TargetedCollision32"]
+size = Vector2(14, 10)
+
+[sub_resource type="RectangleShape2D" id="TargetedCollision33"]
+size = Vector2(14, 10)
+
+[sub_resource type="RectangleShape2D" id="TargetedCollision34"]
+size = Vector2(14, 10)
+
+[sub_resource type="RectangleShape2D" id="PlayerBoundary0"]
+size = Vector2(256, 8)
+
+[sub_resource type="RectangleShape2D" id="PlayerBoundary1"]
+size = Vector2(256, 8)
+
+[sub_resource type="RectangleShape2D" id="PlayerBoundary2"]
+size = Vector2(8, 752)
+
+[sub_resource type="RectangleShape2D" id="PlayerBoundary3"]
+size = Vector2(8, 752)
+
+[sub_resource type="RectangleShape2D" id="Shape_Additional"]
+size = Vector2(8.071423, 6)
+
 [node name="Level" type="Node2D" unique_id=742744539]
 y_sort_enabled = true
 script = ExtResource("1_revae")
@@ -894,6 +796,481 @@ texture_filter = 1
 tile_map_data = PackedByteArray("AAAXAAIAAAAEAA0AAAAXAAMAAAAEAA0AAAAXAAQAAAAEAA0AAAAXAAUAAAAEAA0AAAAXAAYAAAAEAA0AAAAXAAcAAAAEAA0AAAAXAAgAAAAEAA0AAAAXAAkAAAAEAA0AAAAXAAoAAAAEAA0AAAAXAAsAAAAEAA0AAAAXAAwAAAAEAA0AAAAXAA0AAAAEAA0AAAAXAA4AAAAEAA0AAAAXAA8AAAAEAA0AAAAXABAAAAAEAA0AAAAXABEAAAAEAA0AAAAXABIAAAAEAA0AAAAXABMAAAAEAA0AAAAXABQAAAAEAA0AAAAXABUAAAAEAA0AAAAXABYAAAAEAA0AAAAXABcAAAAEAA0AAAAXABgAAAAEAA0AAAAXABkAAAAEAA0AAAAXABoAAAAEAA0AAAAXABsAAAAEAA0AAAAXABwAAAAEAA0AAAAXAB0AAAAEAA0AAAAXAB4AAAAEAA0AAAAXAB8AAAAEAA0AAAAXACAAAAAEAA0AAAAXACEAAAAEAA0AAAAXACIAAAAEAA0AAAAXACMAAAAEAA0AAAAXACQAAAAEAA0AAAAXACUAAAAEAA0AAAAXACYAAAAEAA0AAAAXACcAAAAEAA0AAAAXACgAAAAEAA0AAAAXACkAAAAEAA0AAAAXACoAAAAEAA0AAAAXACsAAAAEAA0AAAAXACwAAAAEAA0AAAAKACwAAAAEAA0AAAALACwAAAAEAA0AAAAMACwAAAAEAA0AAAANACwAAAAEAA0AAAAOACwAAAAEAA0AAAAPACwAAAAEAA0AAAAQACwAAAAEAA0AAAARACwAAAAEAA0AAAASACwAAAAEAA0AAAATACwAAAAEAA0AAAATAAIAAAAEAA0AAAATAAgAAAAEAA0AAAATAAkAAAAEAA0AAAATAAoAAAAEAA0AAAATAAsAAAAEAA0AAAATAAwAAAAEAA0AAAATAA0AAAAEAA0AAAATAA4AAAAEAA0AAAATABMAAAAEAA0AAAATABQAAAAEAA0AAAATABUAAAAEAA0AAAATABYAAAAEAA0AAAATABcAAAAEAA0AAAATABgAAAAEAA0AAAATABkAAAAEAA0AAAATABoAAAAEAA0AAAATAB4AAAAEAA0AAAATAB8AAAAEAA0AAAATACAAAAAEAA0AAAATACEAAAAEAA0AAAATACIAAAAEAA0AAAATACMAAAAEAA0AAAATACQAAAAEAA0AAAATACUAAAAEAA0AAAATACkAAAAEAA0AAAATACoAAAAEAA0AAAATACsAAAAEAA0AAAAJAAMAAAAEAA0AAAAJAAQAAAAEAA0AAAAJAAUAAAAEAA0AAAAJAAYAAAAEAA0AAAAJAAcAAAAEAA0AAAAJAAgAAAAEAA0AAAAJAAkAAAAEAA0AAAAJAAoAAAAEAA0AAAAJAAsAAAAEAA0AAAAJAAwAAAAEAA0AAAAJAA0AAAAEAA0AAAAJAA4AAAAEAA0AAAAJAA8AAAAEAA0AAAAJABAAAAAEAA0AAAAJABEAAAAEAA0AAAAJABIAAAAEAA0AAAAJABMAAAAEAA0AAAAJABQAAAAEAA0AAAAJABUAAAAEAA0AAAAJABYAAAAEAA0AAAAJABcAAAAEAA0AAAAJABgAAAAEAA0AAAAJABkAAAAEAA0AAAAJABoAAAAEAA0AAAAJABsAAAAEAA0AAAAJABwAAAAEAA0AAAAJAB0AAAAEAA0AAAAJAB4AAAAEAA0AAAAJAB8AAAAEAA0AAAAJACAAAAAEAA0AAAAJACEAAAAEAA0AAAAJACIAAAAEAA0AAAAJACMAAAAEAA0AAAAJACQAAAAEAA0AAAAJACUAAAAEAA0AAAAJACYAAAAEAA0AAAAJACcAAAAEAA0AAAAJACgAAAAEAA0AAAAJACkAAAAEAA0AAAAJACoAAAAEAA0AAAAJACsAAAAEAA0AAAAJACwAAAAEAA0AAAAJAAAAAAAEAA0AAAAJAAEAAAAEAA0AAAAJAAIAAAAEAA0AAAATAAEAAAAEAA0AAAATAAAAAAAEAA0AAAAXAAEAAAAEAA0AAAAXAAAAAAAEAA0AAAATAAcAAAAEAA0AAAATABIAAAAEAA0AAAATAAYAAAAEAA0AAAAJAP7/AAAEAA0AAAAJAP//AAAEAA0AAAATAP//AAAEAA0AAAATAP7/AAAEAA0AAAAXAP//AAAEAA0AAAAXAP7/AAAEAA0AAAA=")
 tile_set = SubResource("TileSet_73qr2")
 
+[node name="WallCollisions" type="StaticBody2D" parent="Tiles" unique_id=1422624535]
+collision_mask = 0
+
+[node name="Wall0" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1965897364]
+position = Vector2(264, -24)
+shape = SubResource("WallCollision0")
+
+[node name="Wall1" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1703307542]
+position = Vector2(264, -8)
+shape = SubResource("WallCollision1")
+
+[node name="Wall2" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1238511844]
+position = Vector2(152, 8)
+shape = SubResource("WallCollision2")
+
+[node name="Wall3" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=151044412]
+position = Vector2(312, 8)
+shape = SubResource("WallCollision3")
+
+[node name="Wall4" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=910720861]
+position = Vector2(376, 8)
+shape = SubResource("WallCollision4")
+
+[node name="Wall5" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1475769918]
+position = Vector2(152, 24)
+shape = SubResource("WallCollision5")
+
+[node name="Wall6" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=321841263]
+position = Vector2(312, 24)
+shape = SubResource("WallCollision6")
+
+[node name="Wall7" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=965822708]
+position = Vector2(376, 24)
+shape = SubResource("WallCollision7")
+
+[node name="Wall8" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=2057480727]
+position = Vector2(152, 40)
+shape = SubResource("WallCollision8")
+
+[node name="Wall9" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1231268238]
+position = Vector2(312, 40)
+shape = SubResource("WallCollision9")
+
+[node name="Wall10" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=611296206]
+position = Vector2(376, 40)
+shape = SubResource("WallCollision10")
+
+[node name="Wall11" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1043601228]
+position = Vector2(152, 56)
+shape = SubResource("WallCollision11")
+
+[node name="Wall12" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1055188756]
+position = Vector2(376, 56)
+shape = SubResource("WallCollision12")
+
+[node name="Wall13" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1311854803]
+position = Vector2(152, 72)
+shape = SubResource("WallCollision13")
+
+[node name="Wall14" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=2313866]
+position = Vector2(376, 72)
+shape = SubResource("WallCollision14")
+
+[node name="Wall15" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=683663841]
+position = Vector2(152, 88)
+shape = SubResource("WallCollision15")
+
+[node name="Wall16" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1778978634]
+position = Vector2(376, 88)
+shape = SubResource("WallCollision16")
+
+[node name="Wall17" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=367997431]
+position = Vector2(152, 104)
+shape = SubResource("WallCollision17")
+
+[node name="Wall18" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1621462301]
+position = Vector2(312, 104)
+shape = SubResource("WallCollision18")
+
+[node name="Wall19" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=413170351]
+position = Vector2(376, 104)
+shape = SubResource("WallCollision19")
+
+[node name="Wall20" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1971953649]
+position = Vector2(152, 120)
+shape = SubResource("WallCollision20")
+
+[node name="Wall21" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1126199100]
+position = Vector2(312, 120)
+shape = SubResource("WallCollision21")
+
+[node name="Wall22" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=254867238]
+position = Vector2(376, 120)
+shape = SubResource("WallCollision22")
+
+[node name="Wall23" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=580148647]
+position = Vector2(152, 136)
+shape = SubResource("WallCollision23")
+
+[node name="Wall24" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=37811385]
+position = Vector2(312, 136)
+shape = SubResource("WallCollision24")
+
+[node name="Wall25" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=2087815912]
+position = Vector2(376, 136)
+shape = SubResource("WallCollision25")
+
+[node name="Wall26" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=162672697]
+position = Vector2(232, 152)
+shape = SubResource("WallCollision26")
+
+[node name="Wall27" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=425423451]
+position = Vector2(376, 152)
+shape = SubResource("WallCollision27")
+
+[node name="Wall28" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=124464902]
+position = Vector2(232, 168)
+shape = SubResource("WallCollision28")
+
+[node name="Wall29" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1631133663]
+position = Vector2(376, 168)
+shape = SubResource("WallCollision29")
+
+[node name="Wall30" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=353902051]
+position = Vector2(152, 184)
+shape = SubResource("WallCollision30")
+
+[node name="Wall31" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=457140316]
+position = Vector2(312, 184)
+shape = SubResource("WallCollision31")
+
+[node name="Wall32" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=238865394]
+position = Vector2(376, 184)
+shape = SubResource("WallCollision32")
+
+[node name="Wall33" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=631241849]
+position = Vector2(152, 200)
+shape = SubResource("WallCollision33")
+
+[node name="Wall34" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1997080897]
+position = Vector2(312, 200)
+shape = SubResource("WallCollision34")
+
+[node name="Wall35" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1117883909]
+position = Vector2(376, 200)
+shape = SubResource("WallCollision35")
+
+[node name="Wall36" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=577395620]
+position = Vector2(152, 216)
+shape = SubResource("WallCollision36")
+
+[node name="Wall37" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1835828175]
+position = Vector2(312, 216)
+shape = SubResource("WallCollision37")
+
+[node name="Wall38" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1005238860]
+position = Vector2(376, 216)
+shape = SubResource("WallCollision38")
+
+[node name="Wall39" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=112343822]
+position = Vector2(152, 232)
+shape = SubResource("WallCollision39")
+
+[node name="Wall40" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=143050091]
+position = Vector2(312, 232)
+shape = SubResource("WallCollision40")
+
+[node name="Wall41" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=734948578]
+position = Vector2(376, 232)
+shape = SubResource("WallCollision41")
+
+[node name="Wall42" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=270859216]
+position = Vector2(152, 248)
+shape = SubResource("WallCollision42")
+
+[node name="Wall43" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1502430376]
+position = Vector2(376, 248)
+shape = SubResource("WallCollision43")
+
+[node name="Wall44" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=2015337989]
+position = Vector2(152, 264)
+shape = SubResource("WallCollision44")
+
+[node name="Wall45" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=407448021]
+position = Vector2(376, 264)
+shape = SubResource("WallCollision45")
+
+[node name="Wall46" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1540265710]
+position = Vector2(152, 280)
+shape = SubResource("WallCollision46")
+
+[node name="Wall47" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=469609980]
+position = Vector2(376, 280)
+shape = SubResource("WallCollision47")
+
+[node name="Wall48" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=127165571]
+position = Vector2(152, 296)
+shape = SubResource("WallCollision48")
+
+[node name="Wall49" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1462508045]
+position = Vector2(312, 296)
+shape = SubResource("WallCollision49")
+
+[node name="Wall50" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=779033498]
+position = Vector2(376, 296)
+shape = SubResource("WallCollision50")
+
+[node name="Wall51" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=602432175]
+position = Vector2(152, 312)
+shape = SubResource("WallCollision51")
+
+[node name="Wall52" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=2134538690]
+position = Vector2(312, 312)
+shape = SubResource("WallCollision52")
+
+[node name="Wall53" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1841335588]
+position = Vector2(376, 312)
+shape = SubResource("WallCollision53")
+
+[node name="Wall54" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=107894412]
+position = Vector2(152, 328)
+shape = SubResource("WallCollision54")
+
+[node name="Wall55" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=369116608]
+position = Vector2(312, 328)
+shape = SubResource("WallCollision55")
+
+[node name="Wall56" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=266060518]
+position = Vector2(376, 328)
+shape = SubResource("WallCollision56")
+
+[node name="Wall57" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1384045473]
+position = Vector2(152, 344)
+shape = SubResource("WallCollision57")
+
+[node name="Wall58" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=633135087]
+position = Vector2(312, 344)
+shape = SubResource("WallCollision58")
+
+[node name="Wall59" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=157043991]
+position = Vector2(376, 344)
+shape = SubResource("WallCollision59")
+
+[node name="Wall60" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1958768113]
+position = Vector2(232, 360)
+shape = SubResource("WallCollision60")
+
+[node name="Wall61" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1365689875]
+position = Vector2(376, 360)
+shape = SubResource("WallCollision61")
+
+[node name="Wall62" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1265148727]
+position = Vector2(232, 376)
+shape = SubResource("WallCollision62")
+
+[node name="Wall63" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1816557472]
+position = Vector2(376, 376)
+shape = SubResource("WallCollision63")
+
+[node name="Wall64" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1012037044]
+position = Vector2(152, 392)
+shape = SubResource("WallCollision64")
+
+[node name="Wall65" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=2144980228]
+position = Vector2(312, 392)
+shape = SubResource("WallCollision65")
+
+[node name="Wall66" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=854282488]
+position = Vector2(376, 392)
+shape = SubResource("WallCollision66")
+
+[node name="Wall67" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=283418180]
+position = Vector2(152, 408)
+shape = SubResource("WallCollision67")
+
+[node name="Wall68" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1258491606]
+position = Vector2(312, 408)
+shape = SubResource("WallCollision68")
+
+[node name="Wall69" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1168877819]
+position = Vector2(376, 408)
+shape = SubResource("WallCollision69")
+
+[node name="Wall70" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=898300335]
+position = Vector2(152, 424)
+shape = SubResource("WallCollision70")
+
+[node name="Wall71" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1421732682]
+position = Vector2(312, 424)
+shape = SubResource("WallCollision71")
+
+[node name="Wall72" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1460214912]
+position = Vector2(376, 424)
+shape = SubResource("WallCollision72")
+
+[node name="Wall73" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1011470239]
+position = Vector2(152, 440)
+shape = SubResource("WallCollision73")
+
+[node name="Wall74" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1172834571]
+position = Vector2(376, 440)
+shape = SubResource("WallCollision74")
+
+[node name="Wall75" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=2100815782]
+position = Vector2(152, 456)
+shape = SubResource("WallCollision75")
+
+[node name="Wall76" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=650958541]
+position = Vector2(376, 456)
+shape = SubResource("WallCollision76")
+
+[node name="Wall77" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=944005548]
+position = Vector2(152, 472)
+shape = SubResource("WallCollision77")
+
+[node name="Wall78" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=371756627]
+position = Vector2(376, 472)
+shape = SubResource("WallCollision78")
+
+[node name="Wall79" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1845348595]
+position = Vector2(152, 488)
+shape = SubResource("WallCollision79")
+
+[node name="Wall80" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=620965782]
+position = Vector2(312, 488)
+shape = SubResource("WallCollision80")
+
+[node name="Wall81" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=752293992]
+position = Vector2(376, 488)
+shape = SubResource("WallCollision81")
+
+[node name="Wall82" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1976521665]
+position = Vector2(152, 504)
+shape = SubResource("WallCollision82")
+
+[node name="Wall83" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1118087798]
+position = Vector2(312, 504)
+shape = SubResource("WallCollision83")
+
+[node name="Wall84" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=344728425]
+position = Vector2(376, 504)
+shape = SubResource("WallCollision84")
+
+[node name="Wall85" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1366098249]
+position = Vector2(152, 520)
+shape = SubResource("WallCollision85")
+
+[node name="Wall86" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=33624357]
+position = Vector2(312, 520)
+shape = SubResource("WallCollision86")
+
+[node name="Wall87" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1302802459]
+position = Vector2(376, 520)
+shape = SubResource("WallCollision87")
+
+[node name="Wall88" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=938916250]
+position = Vector2(232, 536)
+shape = SubResource("WallCollision88")
+
+[node name="Wall89" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=100101614]
+position = Vector2(376, 536)
+shape = SubResource("WallCollision89")
+
+[node name="Wall90" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=602682429]
+position = Vector2(232, 552)
+shape = SubResource("WallCollision90")
+
+[node name="Wall91" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1624891893]
+position = Vector2(376, 552)
+shape = SubResource("WallCollision91")
+
+[node name="Wall92" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1526107428]
+position = Vector2(152, 568)
+shape = SubResource("WallCollision92")
+
+[node name="Wall93" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=110521776]
+position = Vector2(312, 568)
+shape = SubResource("WallCollision93")
+
+[node name="Wall94" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=13772118]
+position = Vector2(376, 568)
+shape = SubResource("WallCollision94")
+
+[node name="Wall95" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1268014111]
+position = Vector2(152, 584)
+shape = SubResource("WallCollision95")
+
+[node name="Wall96" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1974863706]
+position = Vector2(312, 584)
+shape = SubResource("WallCollision96")
+
+[node name="Wall97" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=702780342]
+position = Vector2(376, 584)
+shape = SubResource("WallCollision97")
+
+[node name="Wall98" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=871763868]
+position = Vector2(152, 600)
+shape = SubResource("WallCollision98")
+
+[node name="Wall99" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1036637145]
+position = Vector2(312, 600)
+shape = SubResource("WallCollision99")
+
+[node name="Wall100" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=438462239]
+position = Vector2(376, 600)
+shape = SubResource("WallCollision100")
+
+[node name="Wall101" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1354172648]
+position = Vector2(152, 616)
+shape = SubResource("WallCollision101")
+
+[node name="Wall102" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=115702305]
+position = Vector2(376, 616)
+shape = SubResource("WallCollision102")
+
+[node name="Wall103" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=401804283]
+position = Vector2(152, 632)
+shape = SubResource("WallCollision103")
+
+[node name="Wall104" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1236131705]
+position = Vector2(376, 632)
+shape = SubResource("WallCollision104")
+
+[node name="Wall105" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1141373768]
+position = Vector2(152, 648)
+shape = SubResource("WallCollision105")
+
+[node name="Wall106" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=287626197]
+position = Vector2(376, 648)
+shape = SubResource("WallCollision106")
+
+[node name="Wall107" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=348906038]
+position = Vector2(152, 664)
+shape = SubResource("WallCollision107")
+
+[node name="Wall108" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=785901984]
+position = Vector2(312, 664)
+shape = SubResource("WallCollision108")
+
+[node name="Wall109" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1161517237]
+position = Vector2(376, 664)
+shape = SubResource("WallCollision109")
+
+[node name="Wall110" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1097195706]
+position = Vector2(152, 680)
+shape = SubResource("WallCollision110")
+
+[node name="Wall111" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1110698124]
+position = Vector2(312, 680)
+shape = SubResource("WallCollision111")
+
+[node name="Wall112" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1308569469]
+position = Vector2(376, 680)
+shape = SubResource("WallCollision112")
+
+[node name="Wall113" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1815862314]
+position = Vector2(152, 696)
+shape = SubResource("WallCollision113")
+
+[node name="Wall114" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1895391498]
+position = Vector2(312, 696)
+shape = SubResource("WallCollision114")
+
+[node name="Wall115" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1472117546]
+position = Vector2(376, 696)
+shape = SubResource("WallCollision115")
+
+[node name="Wall116" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1866828829]
+position = Vector2(232, 712)
+shape = SubResource("WallCollision116")
+
+[node name="Wall117" type="CollisionShape2D" parent="Tiles/WallCollisions" unique_id=1988893290]
+position = Vector2(376, 712)
+shape = SubResource("WallCollision117")
+
 [node name="ExteriorGround" type="TileMapLayer" parent="." unique_id=1907368331]
 modulate = Color(0.72, 0.79, 0.69, 1)
 z_index = -40
@@ -915,6 +1292,13 @@ offset = Vector2(-8, -31)
 region_enabled = true
 region_rect = Rect2(16, 174, 16, 31)
 
+[node name="PlayerCollision" type="StaticBody2D" parent="Kitchen/Refrigerator" unique_id=1546281878]
+collision_mask = 0
+
+[node name="Footprint" type="CollisionShape2D" parent="Kitchen/Refrigerator/PlayerCollision" unique_id=231793581]
+position = Vector2(0, -6.975006)
+shape = SubResource("TargetedCollision0")
+
 [node name="Counter" type="Sprite2D" parent="Kitchen" unique_id=121074720]
 texture_filter = 1
 position = Vector2(248, 184)
@@ -929,7 +1313,7 @@ region_rect = Rect2(48, 211, 16, 27)
 collision_mask = 0
 
 [node name="Footprint" type="CollisionShape2D" parent="Kitchen/Counter/SolidBody" unique_id=1055882204]
-position = Vector2(0, -10.8000031)
+position = Vector2(0, -10.800003)
 shape = SubResource("TargetedCollision1")
 
 [node name="Microwave" type="Sprite2D" parent="Kitchen" unique_id=1802869868]
@@ -955,7 +1339,7 @@ region_rect = Rect2(48, 211, 16, 27)
 collision_mask = 0
 
 [node name="Footprint" type="CollisionShape2D" parent="Kitchen/CoffeeCounter/SolidBody" unique_id=1643891680]
-position = Vector2(0, -10.8000031)
+position = Vector2(0, -10.800003)
 shape = SubResource("TargetedCollision2")
 
 [node name="CoffeeMaker" type="Sprite2D" parent="Kitchen" unique_id=1190511404]
@@ -981,7 +1365,7 @@ region_rect = Rect2(48, 179, 16, 27)
 collision_mask = 0
 
 [node name="Footprint" type="CollisionShape2D" parent="Kitchen/SinkCounter/SolidBody" unique_id=1036664222]
-position = Vector2(0, -10.8000031)
+position = Vector2(0, -10.800003)
 shape = SubResource("TargetedCollision3")
 
 [node name="PrepCounter2" type="Sprite2D" parent="Kitchen" unique_id=668525770]
@@ -998,7 +1382,7 @@ region_rect = Rect2(48, 211, 16, 27)
 collision_mask = 0
 
 [node name="Footprint" type="CollisionShape2D" parent="Kitchen/PrepCounter2/SolidBody" unique_id=281742145]
-position = Vector2(0, -10.8000031)
+position = Vector2(0, -10.800003)
 shape = SubResource("TargetedCollision4")
 
 [node name="BreakfastTable" type="Sprite2D" parent="Kitchen" unique_id=1288677519]
@@ -1108,7 +1492,7 @@ region_rect = Rect2(64, 341.15842, 16, 26.704285)
 collision_mask = 0
 
 [node name="Footprint" type="CollisionShape2D" parent="LivingRoom/BreakfastChair7/SolidBody" unique_id=463253679]
-position = Vector2(-1, -14.7499924)
+position = Vector2(-1, -14.749992)
 shape = SubResource("TargetedCollision10")
 
 [node name="CoffeeTable" type="Sprite2D" parent="LivingRoom" unique_id=150038486]
@@ -1124,7 +1508,7 @@ region_rect = Rect2(116.69684, 215.72205, 38.462326, 21.492294)
 collision_mask = 0
 
 [node name="Footprint" type="CollisionShape2D" parent="LivingRoom/CoffeeTable/SolidBody" unique_id=1960712962]
-position = Vector2(0, -7.87500763)
+position = Vector2(0, -7.8750076)
 shape = SubResource("TargetedCollision11")
 
 [node name="FloorLamp" type="Sprite2D" parent="LivingRoom" unique_id=1254993000]
@@ -1193,7 +1577,7 @@ region_rect = Rect2(16, 1184, 32, 32)
 collision_mask = 0
 
 [node name="Footprint" type="CollisionShape2D" parent="Bathroom/Toleit/SolidBody" unique_id=1761952546]
-position = Vector2(-10, -15.0644836)
+position = Vector2(-10, -15.064484)
 shape = SubResource("TargetedCollision14")
 
 [node name="Shower" type="Sprite2D" parent="Bathroom" unique_id=766900477]
@@ -1224,7 +1608,7 @@ region_rect = Rect2(16, 1184, 32, 32)
 collision_mask = 0
 
 [node name="Footprint" type="CollisionShape2D" parent="Bathroom/Fauset/SolidBody" unique_id=1657789911]
-position = Vector2(-9, -20.9230957)
+position = Vector2(-9, -20.923096)
 scale = Vector2(0.99999994, 1)
 shape = SubResource("TargetedCollision16")
 
@@ -1283,7 +1667,7 @@ position = Vector2(4.7195263, -28.83834)
 collision_mask = 0
 
 [node name="Footprint" type="CollisionShape2D" parent="Bedroom/Bed/SolidBody" unique_id=1743660171]
-position = Vector2(-12.7195282, -18.820343)
+position = Vector2(-12.719528, -18.820343)
 scale = Vector2(1.0000002, 1)
 shape = SubResource("TargetedCollision18")
 
@@ -1301,7 +1685,7 @@ region_rect = Rect2(176, 170, 16, 13)
 collision_mask = 0
 
 [node name="Footprint" type="CollisionShape2D" parent="Bedroom/BedsideTable/SolidBody" unique_id=200903065]
-position = Vector2(0, -5.19998169)
+position = Vector2(0, -5.1999817)
 shape = SubResource("TargetedCollision19")
 
 [node name="BedsideLamp" type="Sprite2D" parent="Bedroom" unique_id=774002035]
@@ -1327,7 +1711,7 @@ region_rect = Rect2(80, 949, 32, 21)
 collision_mask = 0
 
 [node name="Footprint" type="CollisionShape2D" parent="Bedroom/Dresser/SolidBody" unique_id=1522319095]
-position = Vector2(0, -8.3999939)
+position = Vector2(0, -8.399994)
 shape = SubResource("TargetedCollision20")
 
 [node name="BedroomTelevision" type="Sprite2D" parent="Bedroom" unique_id=117544272]
@@ -1578,503 +1962,40 @@ collision_mask = 0
 position = Vector2(0, -5)
 shape = SubResource("TargetedCollision34")
 
-[node name="PlayerCollision" type="StaticBody2D" parent="Kitchen/Refrigerator"]
+[node name="PlayerCollisionBoundary" type="StaticBody2D" parent="." unique_id=1180295846]
 collision_mask = 0
 
-[node name="Footprint" type="CollisionShape2D" parent="Kitchen/Refrigerator/PlayerCollision"]
-position = Vector2(0, -6.9750061)
-shape = SubResource("TargetedCollision0")
-
-[node name="PlayerCollisionBoundary" type="StaticBody2D" parent="."]
-collision_mask = 0
-
-[node name="Edge0" type="CollisionShape2D" parent="PlayerCollisionBoundary"]
+[node name="Edge0" type="CollisionShape2D" parent="PlayerCollisionBoundary" unique_id=1171830310]
 position = Vector2(264, -36)
 shape = SubResource("PlayerBoundary0")
 
-[node name="Edge1" type="CollisionShape2D" parent="PlayerCollisionBoundary"]
+[node name="Edge1" type="CollisionShape2D" parent="PlayerCollisionBoundary" unique_id=1643451516]
 position = Vector2(264, 724)
 shape = SubResource("PlayerBoundary1")
 
-[node name="Edge2" type="CollisionShape2D" parent="PlayerCollisionBoundary"]
+[node name="Edge2" type="CollisionShape2D" parent="PlayerCollisionBoundary" unique_id=697555858]
 position = Vector2(140, 344)
 shape = SubResource("PlayerBoundary2")
 
-[node name="Edge3" type="CollisionShape2D" parent="PlayerCollisionBoundary"]
+[node name="Edge3" type="CollisionShape2D" parent="PlayerCollisionBoundary" unique_id=540230568]
 position = Vector2(388, 344)
 shape = SubResource("PlayerBoundary3")
 
-[node name="WallCollisions" type="StaticBody2D" parent="Tiles"]
-collision_mask = 0
-
-[node name="Wall0" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(264, -24)
-shape = SubResource("WallCollision0")
-
-[node name="Wall1" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(264, -8)
-shape = SubResource("WallCollision1")
-
-[node name="Wall2" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(152, 8)
-shape = SubResource("WallCollision2")
-
-[node name="Wall3" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(312, 8)
-shape = SubResource("WallCollision3")
-
-[node name="Wall4" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 8)
-shape = SubResource("WallCollision4")
-
-[node name="Wall5" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(152, 24)
-shape = SubResource("WallCollision5")
-
-[node name="Wall6" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(312, 24)
-shape = SubResource("WallCollision6")
-
-[node name="Wall7" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 24)
-shape = SubResource("WallCollision7")
-
-[node name="Wall8" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(152, 40)
-shape = SubResource("WallCollision8")
-
-[node name="Wall9" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(312, 40)
-shape = SubResource("WallCollision9")
-
-[node name="Wall10" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 40)
-shape = SubResource("WallCollision10")
-
-[node name="Wall11" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(152, 56)
-shape = SubResource("WallCollision11")
-
-[node name="Wall12" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 56)
-shape = SubResource("WallCollision12")
-
-[node name="Wall13" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(152, 72)
-shape = SubResource("WallCollision13")
-
-[node name="Wall14" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 72)
-shape = SubResource("WallCollision14")
-
-[node name="Wall15" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(152, 88)
-shape = SubResource("WallCollision15")
-
-[node name="Wall16" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 88)
-shape = SubResource("WallCollision16")
-
-[node name="Wall17" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(152, 104)
-shape = SubResource("WallCollision17")
-
-[node name="Wall18" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(312, 104)
-shape = SubResource("WallCollision18")
-
-[node name="Wall19" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 104)
-shape = SubResource("WallCollision19")
-
-[node name="Wall20" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(152, 120)
-shape = SubResource("WallCollision20")
-
-[node name="Wall21" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(312, 120)
-shape = SubResource("WallCollision21")
-
-[node name="Wall22" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 120)
-shape = SubResource("WallCollision22")
-
-[node name="Wall23" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(152, 136)
-shape = SubResource("WallCollision23")
-
-[node name="Wall24" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(312, 136)
-shape = SubResource("WallCollision24")
-
-[node name="Wall25" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 136)
-shape = SubResource("WallCollision25")
-
-[node name="Wall26" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(232, 152)
-shape = SubResource("WallCollision26")
-
-[node name="Wall27" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 152)
-shape = SubResource("WallCollision27")
-
-[node name="Wall28" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(232, 168)
-shape = SubResource("WallCollision28")
-
-[node name="Wall29" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 168)
-shape = SubResource("WallCollision29")
-
-[node name="Wall30" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(152, 184)
-shape = SubResource("WallCollision30")
-
-[node name="Wall31" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(312, 184)
-shape = SubResource("WallCollision31")
-
-[node name="Wall32" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 184)
-shape = SubResource("WallCollision32")
-
-[node name="Wall33" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(152, 200)
-shape = SubResource("WallCollision33")
-
-[node name="Wall34" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(312, 200)
-shape = SubResource("WallCollision34")
-
-[node name="Wall35" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 200)
-shape = SubResource("WallCollision35")
-
-[node name="Wall36" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(152, 216)
-shape = SubResource("WallCollision36")
-
-[node name="Wall37" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(312, 216)
-shape = SubResource("WallCollision37")
-
-[node name="Wall38" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 216)
-shape = SubResource("WallCollision38")
-
-[node name="Wall39" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(152, 232)
-shape = SubResource("WallCollision39")
-
-[node name="Wall40" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(312, 232)
-shape = SubResource("WallCollision40")
-
-[node name="Wall41" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 232)
-shape = SubResource("WallCollision41")
-
-[node name="Wall42" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(152, 248)
-shape = SubResource("WallCollision42")
-
-[node name="Wall43" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 248)
-shape = SubResource("WallCollision43")
-
-[node name="Wall44" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(152, 264)
-shape = SubResource("WallCollision44")
-
-[node name="Wall45" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 264)
-shape = SubResource("WallCollision45")
-
-[node name="Wall46" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(152, 280)
-shape = SubResource("WallCollision46")
-
-[node name="Wall47" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 280)
-shape = SubResource("WallCollision47")
-
-[node name="Wall48" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(152, 296)
-shape = SubResource("WallCollision48")
-
-[node name="Wall49" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(312, 296)
-shape = SubResource("WallCollision49")
-
-[node name="Wall50" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 296)
-shape = SubResource("WallCollision50")
-
-[node name="Wall51" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(152, 312)
-shape = SubResource("WallCollision51")
-
-[node name="Wall52" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(312, 312)
-shape = SubResource("WallCollision52")
-
-[node name="Wall53" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 312)
-shape = SubResource("WallCollision53")
-
-[node name="Wall54" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(152, 328)
-shape = SubResource("WallCollision54")
-
-[node name="Wall55" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(312, 328)
-shape = SubResource("WallCollision55")
-
-[node name="Wall56" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 328)
-shape = SubResource("WallCollision56")
-
-[node name="Wall57" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(152, 344)
-shape = SubResource("WallCollision57")
-
-[node name="Wall58" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(312, 344)
-shape = SubResource("WallCollision58")
-
-[node name="Wall59" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 344)
-shape = SubResource("WallCollision59")
-
-[node name="Wall60" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(232, 360)
-shape = SubResource("WallCollision60")
-
-[node name="Wall61" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 360)
-shape = SubResource("WallCollision61")
-
-[node name="Wall62" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(232, 376)
-shape = SubResource("WallCollision62")
-
-[node name="Wall63" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 376)
-shape = SubResource("WallCollision63")
-
-[node name="Wall64" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(152, 392)
-shape = SubResource("WallCollision64")
-
-[node name="Wall65" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(312, 392)
-shape = SubResource("WallCollision65")
-
-[node name="Wall66" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 392)
-shape = SubResource("WallCollision66")
-
-[node name="Wall67" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(152, 408)
-shape = SubResource("WallCollision67")
-
-[node name="Wall68" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(312, 408)
-shape = SubResource("WallCollision68")
-
-[node name="Wall69" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 408)
-shape = SubResource("WallCollision69")
-
-[node name="Wall70" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(152, 424)
-shape = SubResource("WallCollision70")
-
-[node name="Wall71" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(312, 424)
-shape = SubResource("WallCollision71")
-
-[node name="Wall72" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 424)
-shape = SubResource("WallCollision72")
-
-[node name="Wall73" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(152, 440)
-shape = SubResource("WallCollision73")
-
-[node name="Wall74" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 440)
-shape = SubResource("WallCollision74")
-
-[node name="Wall75" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(152, 456)
-shape = SubResource("WallCollision75")
-
-[node name="Wall76" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 456)
-shape = SubResource("WallCollision76")
-
-[node name="Wall77" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(152, 472)
-shape = SubResource("WallCollision77")
-
-[node name="Wall78" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 472)
-shape = SubResource("WallCollision78")
-
-[node name="Wall79" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(152, 488)
-shape = SubResource("WallCollision79")
-
-[node name="Wall80" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(312, 488)
-shape = SubResource("WallCollision80")
-
-[node name="Wall81" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 488)
-shape = SubResource("WallCollision81")
-
-[node name="Wall82" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(152, 504)
-shape = SubResource("WallCollision82")
-
-[node name="Wall83" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(312, 504)
-shape = SubResource("WallCollision83")
-
-[node name="Wall84" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 504)
-shape = SubResource("WallCollision84")
-
-[node name="Wall85" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(152, 520)
-shape = SubResource("WallCollision85")
-
-[node name="Wall86" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(312, 520)
-shape = SubResource("WallCollision86")
-
-[node name="Wall87" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 520)
-shape = SubResource("WallCollision87")
-
-[node name="Wall88" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(232, 536)
-shape = SubResource("WallCollision88")
-
-[node name="Wall89" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 536)
-shape = SubResource("WallCollision89")
-
-[node name="Wall90" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(232, 552)
-shape = SubResource("WallCollision90")
-
-[node name="Wall91" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 552)
-shape = SubResource("WallCollision91")
-
-[node name="Wall92" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(152, 568)
-shape = SubResource("WallCollision92")
-
-[node name="Wall93" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(312, 568)
-shape = SubResource("WallCollision93")
-
-[node name="Wall94" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 568)
-shape = SubResource("WallCollision94")
-
-[node name="Wall95" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(152, 584)
-shape = SubResource("WallCollision95")
-
-[node name="Wall96" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(312, 584)
-shape = SubResource("WallCollision96")
-
-[node name="Wall97" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 584)
-shape = SubResource("WallCollision97")
-
-[node name="Wall98" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(152, 600)
-shape = SubResource("WallCollision98")
-
-[node name="Wall99" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(312, 600)
-shape = SubResource("WallCollision99")
-
-[node name="Wall100" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 600)
-shape = SubResource("WallCollision100")
-
-[node name="Wall101" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(152, 616)
-shape = SubResource("WallCollision101")
-
-[node name="Wall102" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 616)
-shape = SubResource("WallCollision102")
-
-[node name="Wall103" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(152, 632)
-shape = SubResource("WallCollision103")
-
-[node name="Wall104" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 632)
-shape = SubResource("WallCollision104")
-
-[node name="Wall105" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(152, 648)
-shape = SubResource("WallCollision105")
-
-[node name="Wall106" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 648)
-shape = SubResource("WallCollision106")
-
-[node name="Wall107" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(152, 664)
-shape = SubResource("WallCollision107")
-
-[node name="Wall108" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(312, 664)
-shape = SubResource("WallCollision108")
-
-[node name="Wall109" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 664)
-shape = SubResource("WallCollision109")
-
-[node name="Wall110" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(152, 680)
-shape = SubResource("WallCollision110")
-
-[node name="Wall111" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(312, 680)
-shape = SubResource("WallCollision111")
-
-[node name="Wall112" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 680)
-shape = SubResource("WallCollision112")
-
-[node name="Wall113" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(152, 696)
-shape = SubResource("WallCollision113")
-
-[node name="Wall114" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(312, 696)
-shape = SubResource("WallCollision114")
-
-[node name="Wall115" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 696)
-shape = SubResource("WallCollision115")
-
-[node name="Wall116" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(232, 712)
-shape = SubResource("WallCollision116")
-
-[node name="Wall117" type="CollisionShape2D" parent="Tiles/WallCollisions"]
-position = Vector2(376, 712)
-shape = SubResource("WallCollision117")
+[node name="AdditionalElectronics" type="Node2D" parent="." unique_id=1519212642]
+y_sort_enabled = true
+
+[node name="WashingMachine" type="Sprite2D" parent="AdditionalElectronics" unique_id=740186563]
+texture_filter = 1
+position = Vector2(248, 574)
+scale = Vector2(1.7500005, 1.5)
+texture = ExtResource("Texture_Additional")
+offset = Vector2(0, -8)
+region_enabled = true
+region_rect = Rect2(0, 0, 10, 16)
+
+[node name="Footprint" type="StaticBody2D" parent="AdditionalElectronics/WashingMachine" unique_id=2029081793]
+
+[node name="Shape" type="CollisionShape2D" parent="AdditionalElectronics/WashingMachine/Footprint" unique_id=1527627989]
+position = Vector2(-0.035720825, -3.333374)
+scale = Vector2(1, 0.99999976)
+shape = SubResource("Shape_Additional")

@@ -1,0 +1,3 @@
+CaptureConfirmed.wav
+Original short two-note confirmation cue synthesized for Hidden Watts.
+Generated locally using soft sine tones; no third-party recording.

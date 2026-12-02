@@ -17,10 +17,14 @@ public sealed class HouseholdCase
 
 	private readonly Dictionary<string, ApplianceData> appliancesById;
 	private readonly HashSet<string> inspected = new();
+	private readonly HashSet<string> collectedEvidence = new();
 	private readonly HashSet<string> resolved = new();
 	private readonly HashSet<string> cleared = new();
 	private readonly HashSet<(string ApplianceId, int ActionIndex)> attempts = new();
 	private CaseResult result;
+	private readonly HashSet<string> conversationsHeard = new();
+	private readonly Dictionary<string, HashSet<int>> answeredQuestions = new();
+	private readonly Dictionary<string, int> lastQuestions = new();
 
 	public ScenarioData Scenario { get; }
 
@@ -46,6 +50,54 @@ public sealed class HouseholdCase
 		appliancesById = scenario.Appliances.ToDictionary(appliance => appliance.Id);
 	}
 
+	public double RoomPower(string room, bool night)
+	{
+		return Appliances.Where(item => item.Room == room).Sum(item =>
+		{
+			bool fixedDevice = resolved.Contains(item.Id);
+			return night ? (fixedDevice ? item.Load.EfficientNightWatts : item.Load.NightWatts)
+				: (fixedDevice ? item.Load.EfficientDayWatts : item.Load.DayWatts);
+		});
+	}
+
+	public bool HasHeardConversation(string applianceId) => conversationsHeard.Contains(applianceId);
+
+	public void HearConversation(string applianceId)
+	{
+		if (appliancesById.ContainsKey(applianceId))
+		{
+			conversationsHeard.Add(applianceId);
+		}
+	}
+
+
+	public IReadOnlySet<int> GetAnsweredQuestions(string applianceId)
+	{
+		if (!answeredQuestions.TryGetValue(applianceId, out HashSet<int> questions))
+		{
+			questions = new HashSet<int>();
+			answeredQuestions.Add(applianceId, questions);
+		}
+
+		return questions;
+	}
+
+	public int GetLastQuestion(string applianceId) => lastQuestions.GetValueOrDefault(applianceId, -1);
+
+	public void RecordFollowUpAnswer(string applianceId, int questionIndex)
+	{
+		if (Finished || !appliancesById.TryGetValue(applianceId, out ApplianceData appliance)
+			|| questionIndex < 0 || questionIndex >= appliance.Dialogue.FollowUps.Count)
+		{
+			return;
+		}
+
+		GetAnsweredQuestions(applianceId);
+		answeredQuestions[applianceId].Add(questionIndex);
+		lastQuestions[applianceId] = questionIndex;
+		HearConversation(applianceId);
+	}
+
 	public bool Inspect(string applianceId)
 	{
 		if (Finished || !appliancesById.ContainsKey(applianceId))
@@ -64,6 +116,22 @@ public sealed class HouseholdCase
 		}
 
 		inspected.Add(applianceId);
+		return true;
+	}
+
+	public bool EvidenceAvailable(string applianceId)
+	{
+		return collectedEvidence.Contains(applianceId) || resolved.Contains(applianceId) || cleared.Contains(applianceId);
+	}
+
+	public bool CollectEvidence(string applianceId)
+	{
+		if (Finished || !inspected.Contains(applianceId))
+		{
+			return false;
+		}
+
+		collectedEvidence.Add(applianceId);
 		return true;
 	}
 
